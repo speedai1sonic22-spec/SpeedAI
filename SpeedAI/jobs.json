@@ -1,0 +1,52 @@
+[
+  {
+    "role": "Research Scientist",
+    "category": "Research",
+    "description": "Develop and refine the core logic of Sonic. Focus on reasoning, facts, and ethical alignment."
+  },
+  {
+    "role": "AI Safety Engineer",
+    "category": "Safety",
+    "description": "Implement mechanistic interpretability and constitutional AI safeguards into our model pipeline."
+  },
+  {
+    "role": "Deep Learning Engineer",
+    "category": "Research",
+    "description": "Implement and optimize novel neural network architectures. Experience with Transformer models and LLMs is highly desired."
+  },
+  {
+    "role": "Software Engineer",
+    "category": "Engineering",
+    "description": "Develop high-scale backend services and developer tools that power the SpeedAI ecosystem."
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "category": "Engineering",
+    "description": "Optimize and deploy large-scale models. Experience with PyTorch and distributed training is required."
+  },
+  {
+    "role": "IT Engineer",
+    "category": "Operations",
+    "description": "Manage and maintain company-wide hardware, software, and networking architecture to ensure a seamless researcher experience."
+  },
+  {
+    "role": "Graphic Designer",
+    "category": "Design",
+    "description": "Create stunning visual assets, illustrations, and brand identities for SpeedAI product launches."
+  },
+  {
+    "role": "Full Stack Engineer",
+    "category": "Engineering",
+    "description": "Build high-performance interfaces for Sonic 1.0. Experience with React and real-time streaming required."
+  },
+  {
+    "role": "Infrastructure Engineer",
+    "category": "Operations",
+    "description": "Scale our distributed training clusters. Expert knowledge of Kubernetes and NVIDIA CUDA is essential."
+  },
+  {
+    "role": "Product Designer",
+    "category": "Design",
+    "description": "Craft the visual identity and user experience for the world's most capable AI companion."
+  }
+]
