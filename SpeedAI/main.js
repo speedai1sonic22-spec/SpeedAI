@@ -18,25 +18,70 @@ document.addEventListener("DOMContentLoaded", () => {
   const fadeElements = document.querySelectorAll(".fade-in-up");
   fadeElements.forEach((el) => observer.observe(el));
 
+  // --- Mobile Navigation Toggle ---
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  function closeMobileNav() {
+    if (navToggle && navLinks) {
+      navToggle.classList.remove("open");
+      navLinks.classList.remove("active");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = navToggle.classList.toggle("open");
+      navLinks.classList.toggle("active");
+      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMobileNav();
+      }
+    });
+  }
+
   // Smooth scrolling for anchor links
-  document.querySelectorAll(".nav-link").forEach((anchor) => {
+  document.querySelectorAll('.nav-link, a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
 
       // Only handle internal section links starting with #
-      if (href && href.startsWith("#")) {
+      if (href && href.startsWith("#") && href.length > 1) {
         e.preventDefault();
+        closeMobileNav();
         const targetId = href.substring(1);
         const targetElement = document.getElementById(targetId);
 
         if (targetElement) {
           window.scrollTo({
-            top: targetElement.offsetTop - 80, // Offset for fixed navbar
+            top: targetElement.offsetTop - 70, // Offset for fixed navbar
             behavior: "smooth",
           });
+
+          // If clicking to watch intro video, initiate playback
+          if (targetId === "intro-video") {
+            const videoEl = document.getElementById("sonicVideo");
+            if (videoEl && videoEl.paused) {
+              setTimeout(() => {
+                videoEl.play().catch(() => {});
+              }, 400);
+            }
+          }
         }
       }
-      // External links or page links (like downloads.html) will work normally
     });
   });
   // --- Dynamic Job Loading from JSON ---
