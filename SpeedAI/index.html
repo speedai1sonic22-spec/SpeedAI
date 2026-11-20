@@ -157,23 +157,13 @@
 
             <!-- Vector SVG Chart -->
             <div class="frontier-svg-wrapper">
-              <svg viewBox="0 0 800 435" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <!-- Soft Shadow Glows for Apex Curves -->
-                  <filter id="glow-sonic22" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#3b82f6" flood-opacity="0.32" />
-                  </filter>
-                  <filter id="glow-code12" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#f97316" flood-opacity="0.28" />
-                  </filter>
-                </defs>
-
+              <svg viewBox="0 0 800 430" xmlns="http://www.w3.org/2000/svg">
                 <!-- Background grid lines -->
-                <line x1="90" y1="80" x2="740" y2="80" stroke="#eae8e4" stroke-width="1.2" stroke-dasharray="2 3" />
-                <line x1="90" y1="140" x2="740" y2="140" stroke="#eae8e4" stroke-width="1.2" stroke-dasharray="2 3" />
-                <line x1="90" y1="200" x2="740" y2="200" stroke="#eae8e4" stroke-width="1.2" stroke-dasharray="2 3" />
-                <line x1="90" y1="260" x2="740" y2="260" stroke="#eae8e4" stroke-width="1.2" stroke-dasharray="2 3" />
-                <line x1="90" y1="320" x2="740" y2="320" stroke="#eae8e4" stroke-width="1.2" stroke-dasharray="2 3" />
+                <line x1="90" y1="80" x2="740" y2="80" stroke="#eae8e4" stroke-width="1.2" />
+                <line x1="90" y1="140" x2="740" y2="140" stroke="#eae8e4" stroke-width="1.2" />
+                <line x1="90" y1="200" x2="740" y2="200" stroke="#eae8e4" stroke-width="1.2" />
+                <line x1="90" y1="260" x2="740" y2="260" stroke="#eae8e4" stroke-width="1.2" />
+                <line x1="90" y1="320" x2="740" y2="320" stroke="#eae8e4" stroke-width="1.2" />
 
                 <!-- Y-Axis Line -->
                 <line x1="90" y1="60" x2="90" y2="330" stroke="#706e6b" stroke-width="1.5" />
@@ -186,106 +176,84 @@
                 <line x1="90" y1="350" x2="740" y2="350" stroke="#706e6b" stroke-width="1.5" />
 
                 <!-- Y-Axis Ticks & Labels -->
-                <text x="75" y="85" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">50</text>
-                <text x="75" y="145" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">40</text>
-                <text x="75" y="205" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">30</text>
-                <text x="75" y="265" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">20</text>
-                <text x="75" y="325" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">10</text>
-                <text x="75" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">0</text>
+                <text x="75" y="85" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">50</text>
+                <text x="75" y="145" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">40</text>
+                <text x="75" y="205" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">30</text>
+                <text x="75" y="265" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">20</text>
+                <text x="75" y="325" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">10</text>
+                <text x="75" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">0</text>
 
                 <!-- Y-Axis Title -->
                 <text x="-215" y="32" transform="rotate(-90)" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1c1a17">Score (%)</text>
 
                 <!-- X-Axis Ticks & Labels (Log scale) -->
                 <line x1="175" y1="350" x2="175" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="175" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">1</text>
+                <text x="175" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">1</text>
 
                 <line x1="280" y1="350" x2="280" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="280" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">2</text>
+                <text x="280" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">2</text>
 
                 <line x1="415" y1="350" x2="415" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="415" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">5</text>
+                <text x="415" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">5</text>
 
                 <line x1="520" y1="350" x2="520" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="520" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">10</text>
+                <text x="520" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">10</text>
 
                 <line x1="620" y1="350" x2="620" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="620" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">20</text>
+                <text x="620" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">20</text>
 
                 <line x1="725" y1="350" x2="725" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="725" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="500" fill="#706e6b">50</text>
+                <text x="725" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">50</text>
 
                 <!-- X-Axis Title -->
                 <text x="415" y="415" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1c1a17">Cost per task (USD, log scale)</text>
 
-                <!-- Series 5: Sonic Thinking 1.8 (Cool Slate #64748b) -->
-                <path d="M 415 133 L 425 186 L 445 150" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="415" cy="133" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 1.8: 41.2% ($5.00)</title></circle>
-                <circle cx="425" cy="186" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 1.8: 32.4% ($5.30)</title></circle>
-                <circle cx="445" cy="150" r="5.5" fill="#64748b" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 1.8: 38.5% ($6.10)</title></circle>
+                <!-- Series 5: Sonic Thinking 1.8 (Slate Gray #94a3b8) -->
+                <path d="M 415 133 L 425 186 L 445 150" fill="none" stroke="#94a3b8" stroke-width="2" />
+                <circle cx="415" cy="133" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 41.2% ($5.00)</title></circle>
+                <circle cx="425" cy="186" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 32.4% ($5.30)</title></circle>
+                <circle cx="445" cy="150" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 38.5% ($6.10)</title></circle>
 
-                <!-- Series 4: Sonic Thinking 2.0 (Royal Violet #8b5cf6) -->
-                <path d="M 308 194 L 368 160 L 398 150 L 415 131 L 465 121" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <circle cx="308" cy="194" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.0: 31.0% ($2.40)</title></circle>
-                <circle cx="368" cy="160" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.0: 36.8% ($3.70)</title></circle>
-                <circle cx="398" cy="150" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.0: 38.3% ($4.40)</title></circle>
-                <circle cx="415" cy="131" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.0: 41.5% ($5.00)</title></circle>
-                <circle cx="465" cy="121" r="5.5" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.0: 43.0% ($6.80)</title></circle>
+                <!-- Series 4: Sonic Thinking 2.0 (Dark Charcoal #4b5563) -->
+                <path d="M 308 194 L 368 160 L 398 150 L 415 131 L 465 121" fill="none" stroke="#4b5563" stroke-width="2" />
+                <circle cx="308" cy="194" r="5.5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 31.0% ($2.40)</title></circle>
+                <circle cx="368" cy="160" r="5.5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 36.8% ($3.70)</title></circle>
+                <circle cx="398" cy="150" r="5.5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 38.3% ($4.40)</title></circle>
+                <circle cx="415" cy="131" r="5.5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 41.5% ($5.00)</title></circle>
+                <circle cx="465" cy="121" r="5.5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 43.0% ($6.80)</title></circle>
 
-                <!-- Series 3: Sonic Thinking 2.1 (Emerald Jade #10b981) -->
-                <path d="M 340 256 C 360 254, 375 253, 385 252 C 400 240, 412 233, 422 226 C 455 200, 475 188, 495 186 C 515 187, 528 188, 538 189" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" />
-                <circle cx="340" cy="256" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.1: 20.6% ($3.00)</title></circle>
-                <circle cx="385" cy="252" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.1: 21.4% ($4.20)</title></circle>
-                <circle cx="422" cy="226" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.1: 25.6% ($5.30)</title></circle>
-                <circle cx="495" cy="186" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.1: 32.4% ($8.50)</title></circle>
-                <circle cx="538" cy="189" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.1: 31.8% ($11.20)</title></circle>
+                <!-- Series 3: Sonic Thinking 2.1 (Emerald Jade #059669) -->
+                <path d="M 340 256 C 360 254, 375 253, 385 252 C 400 240, 412 233, 422 226 C 455 200, 475 188, 495 186 C 515 187, 528 188, 538 189" fill="none" stroke="#059669" stroke-width="2.2" />
+                <circle cx="340" cy="256" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 20.6% ($3.00)</title></circle>
+                <circle cx="385" cy="252" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 21.4% ($4.20)</title></circle>
+                <circle cx="422" cy="226" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 25.6% ($5.30)</title></circle>
+                <circle cx="495" cy="186" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 32.4% ($8.50)</title></circle>
+                <circle cx="538" cy="189" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 31.8% ($11.20)</title></circle>
 
-                <!-- Series 2: Sonic Code 1.2 (Radiant Amber-Coral #f97316) -->
-                <path d="M 130 305 C 175 260, 215 220, 250 200 C 275 185, 295 178, 308 173 C 355 145, 390 128, 420 119 C 470 110, 510 108, 550 107" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round" filter="url(#glow-code12)" />
-                <circle cx="130" cy="305" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Code 1.2: 14.8% ($0.70)</title></circle>
-                <circle cx="250" cy="200" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Code 1.2: 30.0% ($1.70)</title></circle>
-                <circle cx="308" cy="173" r="6.5" fill="#f97316" stroke="#ffffff" stroke-width="2" class="chart-point"><title>Sonic Code 1.2 [Low]: 34.6% ($2.40)</title></circle>
-                <!-- Low Badge -->
-                <g transform="translate(308, 192)">
-                  <rect x="-16" y="0" width="32" height="17" rx="5" fill="#fff7ed" stroke="#f97316" stroke-width="1.2" />
-                  <text x="0" y="12" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#c2410c">Low</text>
-                </g>
-                <circle cx="420" cy="119" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Code 1.2: 43.4% ($5.20)</title></circle>
-                <circle cx="550" cy="107" r="6" fill="#f97316" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Code 1.2: 45.5% ($12.50)</title></circle>
+                <!-- Series 2: Sonic Code 1.2 (Vivid Coral Orange #ea580c) -->
+                <path d="M 130 305 C 175 260, 215 220, 250 200 C 275 185, 295 178, 308 173 C 355 145, 390 128, 420 119 C 470 110, 510 108, 550 107" fill="none" stroke="#ea580c" stroke-width="2.6" />
+                <circle cx="130" cy="305" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 14.8% ($0.70)</title></circle>
+                <circle cx="250" cy="200" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 30.0% ($1.70)</title></circle>
+                <circle cx="308" cy="173" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2 [Low]: 34.6% ($2.40)</title></circle>
+                <text x="308" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">Low</text>
+                <circle cx="420" cy="119" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 43.4% ($5.20)</title></circle>
+                <circle cx="550" cy="107" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 45.5% ($12.50)</title></circle>
 
-                <!-- Series 1: Sonic Thinking 2.2 (SpeedAI Sapphire Blue #3b82f6 - APEX FLAGSHIP) -->
-                <path d="M 290 175 C 298 162, 302 156, 308 152 C 350 134, 385 132, 415 131 C 438 120, 452 112, 465 108 C 505 92, 538 84, 570 82 C 635 90, 680 98, 725 103" fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" filter="url(#glow-sonic22)" />
-                <circle cx="290" cy="175" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Thinking 2.2: 34.2% ($2.10)</title></circle>
-                
-                <circle cx="308" cy="152" r="6.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" class="chart-point"><title>Sonic Thinking 2.2 [Med]: 37.8% ($2.40)</title></circle>
-                <!-- Med Badge -->
-                <g transform="translate(308, 137)">
-                  <rect x="-17" y="-14" width="34" height="17" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
-                  <text x="0" y="-2" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Med</text>
-                </g>
+                <!-- Series 1: Sonic Thinking 2.2 (Sapphire Blue #2563eb - APEX) -->
+                <path d="M 290 175 C 298 162, 302 156, 308 152 C 350 134, 385 132, 415 131 C 438 120, 452 112, 465 108 C 505 92, 538 84, 570 82 C 635 90, 680 98, 725 103" fill="none" stroke="#2563eb" stroke-width="2.6" />
+                <circle cx="290" cy="175" r="5.5" fill="#2563eb" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2: 34.2% ($2.10)</title></circle>
+                <circle cx="308" cy="152" r="5.5" fill="#2563eb" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [Med]: 37.8% ($2.40)</title></circle>
+                <text x="308" y="140" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">Med</text>
 
-                <circle cx="415" cy="131" r="6" fill="#3b82f6" stroke="#ffffff" stroke-width="1.8" class="chart-point"><title>Sonic Thinking 2.2: 41.5% ($5.00)</title></circle>
+                <circle cx="415" cy="131" r="5.5" fill="#2563eb" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2: 41.5% ($5.00)</title></circle>
+                <circle cx="465" cy="108" r="5.5" fill="#2563eb" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [High]: 45.4% ($6.80)</title></circle>
+                <text x="465" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">High</text>
 
-                <circle cx="465" cy="108" r="6.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" class="chart-point"><title>Sonic Thinking 2.2 [High]: 45.4% ($6.80)</title></circle>
-                <!-- High Badge -->
-                <g transform="translate(465, 93)">
-                  <rect x="-18" y="-14" width="36" height="17" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
-                  <text x="0" y="-2" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">High</text>
-                </g>
+                <circle cx="570" cy="82" r="7" fill="#2563eb" stroke="#1c1a17" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.2 [Xhigh - Apex]: 49.3% ($14.20)</title></circle>
+                <text x="570" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#1c1a17">Xhigh</text>
 
-                <circle cx="570" cy="82" r="8" fill="#3b82f6" stroke="#ffffff" stroke-width="2.5" class="chart-point"><title>Sonic Thinking 2.2 [Xhigh - Apex Flagship]: 49.3% ($14.20)</title></circle>
-                <!-- Xhigh Badge (Apex Highlight) -->
-                <g transform="translate(570, 66)">
-                  <rect x="-22" y="-16" width="44" height="19" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.2" />
-                  <text x="0" y="-2.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="800" fill="#ffffff">Xhigh</text>
-                </g>
-
-                <circle cx="725" cy="103" r="6.5" fill="#3b82f6" stroke="#ffffff" stroke-width="2" class="chart-point"><title>Sonic Thinking 2.2 [Max]: 45.8% ($46.00)</title></circle>
-                <!-- Max Badge -->
-                <g transform="translate(725, 88)">
-                  <rect x="-17" y="-14" width="34" height="17" rx="5" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.2" />
-                  <text x="0" y="-2" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">Max</text>
-                </g>
+                <circle cx="725" cy="103" r="5.5" fill="#2563eb" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [Max]: 45.8% ($46.00)</title></circle>
+                <text x="725" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">Max</text>
               </svg>
             </div>
           </div>

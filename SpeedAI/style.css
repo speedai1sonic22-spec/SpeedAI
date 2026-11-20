@@ -428,14 +428,14 @@ a:hover {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-/* FrontierCode & Benchmark Tabs (Matching Screenshot) */
+/* FrontierCode & Benchmark Tabs (Clean Minimal Look Matching Screenshot) */
 .frontier-tabs-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 960px;
+  max-width: 920px;
   margin: 2.5rem auto 1.25rem;
-  padding: 0 0.5rem;
+  padding: 0 0.25rem;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -443,7 +443,7 @@ a:hover {
 .frontier-tabs-list {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.75rem;
   white-space: nowrap;
 }
 
@@ -455,66 +455,62 @@ a:hover {
   font-weight: 500;
   color: #706e6b;
   cursor: pointer;
-  padding: 0.55rem 1rem;
-  border-radius: 9999px;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  padding: 0.4rem 0;
+  border-radius: 0;
+  transition: color 0.15s ease;
   position: relative;
 }
 
 .frontier-tab-btn:hover {
-  color: var(--text-color);
-  background-color: rgba(28, 26, 23, 0.04);
+  color: #1c1a17;
 }
 
 .frontier-tab-btn.active {
   color: #1c1a17;
   font-weight: 700;
-  background-color: rgba(28, 26, 23, 0.08);
+  background: transparent;
 }
 
 .frontier-add-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   border: 1px solid #dcd9d4;
-  background: #fff;
+  background: #ffffff;
   color: #5e5c5a;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   flex-shrink: 0;
   margin-left: 1rem;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
 }
 
 .frontier-add-btn:hover {
-  background: rgba(28, 26, 23, 0.05);
+  background: rgba(28, 26, 23, 0.04);
   border-color: #1c1a17;
   color: #1c1a17;
-  transform: translateY(-1px);
 }
 
-/* Frontier Card */
+/* Frontier Card (Simple Clean Look from Screenshot) */
 .frontier-card {
-  max-width: 960px;
+  max-width: 920px;
   margin: 0 auto;
   background: #ffffff;
-  border: 1px solid rgba(28, 26, 23, 0.12);
-  border-radius: 24px;
-  padding: 2.25rem 2.5rem 2rem;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(28, 26, 23, 0.04);
+  border: 1px solid #1c1a17;
+  border-radius: 8px;
+  padding: 1.75rem 2rem 1.5rem;
+  box-shadow: none;
   position: relative;
-  transition: box-shadow 0.3s ease;
 }
 
 .frontier-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .frontier-card-title {
@@ -529,30 +525,29 @@ a:hover {
 .frontier-cost-badge {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   font-size: 0.875rem;
   color: #5e5c5a;
   font-weight: 500;
 }
 
 .frontier-download-btn {
-  background: #faf8f5;
+  background: transparent;
   border: 1px solid #dcd9d4;
-  border-radius: 8px;
-  padding: 5px 7px;
+  border-radius: 6px;
+  padding: 4px 6px;
   color: #5e5c5a;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
 }
 
 .frontier-download-btn:hover {
-  background: rgba(28, 26, 23, 0.06);
+  background: rgba(28, 26, 23, 0.04);
   color: #1c1a17;
   border-color: #1c1a17;
-  transform: translateY(-1px);
 }
 
 /* Legend */
@@ -561,8 +556,8 @@ a:hover {
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 1.35rem;
-  margin-bottom: 1.75rem;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: #1c1a17;
@@ -571,23 +566,23 @@ a:hover {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  transition: opacity 0.2s ease;
+  gap: 0.45rem;
 }
 
 .legend-dot {
-  width: 12px;
-  height: 12px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border: 1px solid #1c1a17;
   display: inline-block;
+  box-shadow: none;
 }
 
-.dot-sonic22 { background-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35); }
-.dot-code12 { background-color: #f97316; box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35); }
-.dot-sonic21 { background-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35); }
-.dot-sonic20 { background-color: #8b5cf6; box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.35); }
-.dot-sonic18 { background-color: #64748b; box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.35); }
+.dot-sonic22 { background-color: #2563eb; }
+.dot-code12 { background-color: #ea580c; }
+.dot-sonic21 { background-color: #059669; }
+.dot-sonic20 { background-color: #4b5563; }
+.dot-sonic18 { background-color: #94a3b8; }
 
 /* SVG Chart wrapper */
 .frontier-svg-wrapper {
@@ -606,23 +601,21 @@ a:hover {
 
 .chart-point {
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: r 0.15s ease;
 }
 
 .chart-point:hover {
-  r: 8.5;
-  stroke-width: 2.5;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+  r: 8;
 }
 
 .frontier-caption {
-  max-width: 960px;
-  margin: 1.35rem auto 0;
+  max-width: 920px;
+  margin: 1.25rem auto 0;
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.6;
   text-align: left;
-  padding: 0 0.5rem;
+  padding: 0 0.25rem;
 }
 
 /* Tab panes switching */
