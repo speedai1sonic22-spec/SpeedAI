@@ -70,16 +70,6 @@ document.addEventListener("DOMContentLoaded", () => {
             top: targetElement.offsetTop - 70, // Offset for fixed navbar
             behavior: "smooth",
           });
-
-          // If clicking to watch intro video, initiate playback
-          if (targetId === "intro-video") {
-            const videoEl = document.getElementById("sonicVideo");
-            if (videoEl && videoEl.paused) {
-              setTimeout(() => {
-                videoEl.play().catch(() => {});
-              }, 400);
-            }
-          }
         }
       }
     });
