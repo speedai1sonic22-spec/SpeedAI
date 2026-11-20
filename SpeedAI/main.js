@@ -221,6 +221,31 @@ document.addEventListener("DOMContentLoaded", () => {
   // Run check on load
   checkSubmissionState();
 
+  // --- FrontierCode & Benchmark Tabs Switching ---
+  const frontierTabBtns = document.querySelectorAll(".frontier-tab-btn");
+  const benchmarkPanes = document.querySelectorAll(".benchmark-tab-pane");
+
+  frontierTabBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetTabId = btn.getAttribute("data-tab");
+
+      frontierTabBtns.forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-selected", "false");
+      });
+      btn.classList.add("active");
+      btn.setAttribute("aria-selected", "true");
+
+      benchmarkPanes.forEach((pane) => {
+        if (pane.id === `tab-${targetTabId}`) {
+          pane.classList.add("active");
+        } else {
+          pane.classList.remove("active");
+        }
+      });
+    });
+  });
+
   // Global selector function
   window.selectRole = (role) => {
     if (roleSelect) {
