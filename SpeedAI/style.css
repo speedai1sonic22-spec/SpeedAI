@@ -480,13 +480,13 @@ a:hover {
 
 /* Benchmark Graph Card (Simple Vector Graph) */
 .benchmark-graph-card {
-  max-width: 960px;
+  max-width: 860px;
   margin: 0 auto;
   background: #ffffff;
-  border: 1.5px solid rgba(86, 119, 234, 0.2);
-  border-radius: 20px;
-  padding: 2.25rem 2.5rem 2rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem 2.25rem 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
 }
 
 .graph-header {
@@ -567,127 +567,6 @@ a:hover {
   line-height: 1.6;
   margin-top: 1.25rem;
   text-align: left;
-}
-
-/* Detailed Benchmark Comparison Table */
-.benchmark-details-table-wrapper {
-  margin-top: 2rem;
-  overflow-x: auto;
-  border-radius: 14px;
-  border: 1px solid var(--border-color);
-  background: #ffffff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-  -webkit-overflow-scrolling: touch;
-}
-
-.benchmark-details-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 0.875rem;
-  min-width: 680px;
-}
-
-.benchmark-details-table th {
-  background: #fbf9f6;
-  color: var(--text-color);
-  font-weight: 600;
-  padding: 0.85rem 1rem;
-  border-bottom: 1.5px solid var(--border-color);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-.benchmark-details-table td {
-  padding: 0.85rem 1rem;
-  border-bottom: 1px solid #f0ede8;
-  color: var(--text-secondary);
-  vertical-align: middle;
-}
-
-.benchmark-details-table tr:last-child td {
-  border-bottom: none;
-}
-
-.benchmark-details-table tr.highlight-row-apex {
-  background: rgba(86, 119, 234, 0.04);
-}
-
-.benchmark-details-table tr.highlight-row-apex td {
-  color: var(--text-color);
-  font-weight: 500;
-}
-
-.benchmark-details-table tr.highlight-row-second {
-  background: rgba(234, 88, 12, 0.03);
-}
-
-.badge-apex {
-  display: inline-block;
-  background: #5677ea;
-  color: #ffffff;
-  font-size: 0.675rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  margin-left: 0.4rem;
-  vertical-align: middle;
-}
-
-.badge-rank2 {
-  display: inline-block;
-  background: #ea580c;
-  color: #ffffff;
-  font-size: 0.675rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 0.15rem 0.45rem;
-  border-radius: 4px;
-  margin-left: 0.4rem;
-  vertical-align: middle;
-}
-
-/* Benchmark Key Insights Grid */
-.benchmark-metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-
-.benchmark-metric-box {
-  background: #faf8f5;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 1.25rem;
-  text-align: left;
-}
-
-.benchmark-metric-val {
-  font-size: 1.6rem;
-  font-weight: 800;
-  font-family: var(--font-sans);
-  color: var(--text-color);
-  margin-bottom: 0.25rem;
-  display: block;
-}
-
-.benchmark-metric-title {
-  font-size: 0.825rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-color);
-  margin-bottom: 0.35rem;
-  letter-spacing: 0.02em;
-}
-
-.benchmark-metric-desc {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin: 0;
 }
 
 /* Custom CSS Chart for Anthropic style */
@@ -1284,21 +1163,6 @@ a:hover {
 
   .graph-title {
     font-size: 1.25rem;
-  }
-
-  .benchmark-metrics-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .benchmark-metric-box {
-    padding: 1rem;
-  }
-
-  .benchmark-details-table th,
-  .benchmark-details-table td {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.8rem;
   }
 
   /* Stats Grid */

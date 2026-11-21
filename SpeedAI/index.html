@@ -121,20 +121,20 @@
           <div class="benchmark-graph-card">
             <div class="graph-header">
               <div>
-                <h3 class="graph-title">FrontierCode 2.0 Benchmark</h3>
-                <p class="graph-subtitle">Autonomous Repository Merge Rate (%) vs. Test-Time Compute & Verification Effort</p>
+                <h3 class="graph-title">FrontierCode 2.0</h3>
+                <p class="graph-subtitle">Autonomous Repository Merge Rate (%) vs. Compute & Execution Effort</p>
               </div>
             </div>
 
-            <!-- Legend with exact peak scores -->
+            <!-- Clean Minimalist Legend -->
             <div class="graph-legend">
               <div class="graph-legend-item">
                 <span class="graph-legend-dot" style="background: #5677ea;"></span>
-                <span>Sonic Thinking 2.2 <strong style="color: #5677ea;">(49.3% SOTA)</strong></span>
+                <span>Sonic Thinking 2.2 <strong style="color: #5677ea;">(49.3%)</strong></span>
               </div>
               <div class="graph-legend-item">
                 <span class="graph-legend-dot" style="background: #ea580c;"></span>
-                <span>Sonic Code 1.2 <strong style="color: #ea580c;">(45.5% #2)</strong></span>
+                <span>Sonic Code 1.2 <strong style="color: #ea580c;">(45.5%)</strong></span>
               </div>
               <div class="graph-legend-item">
                 <span class="graph-legend-dot" style="background: #059669;"></span>
@@ -150,224 +150,64 @@
               </div>
             </div>
 
-            <!-- Detailed Vector SVG Graph -->
+            <!-- Minimalist Line-Art Vector Graph -->
             <div class="graph-svg-container">
-              <svg viewBox="0 0 780 400" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="sonic22Gradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#5677ea" stop-opacity="0.22" />
-                    <stop offset="100%" stop-color="#5677ea" stop-opacity="0.01" />
-                  </linearGradient>
-                  <linearGradient id="sonicCodeGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ea580c" stop-opacity="0.14" />
-                    <stop offset="100%" stop-color="#ea580c" stop-opacity="0.0" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Horizontal Grid lines -->
-                <line x1="80" y1="60" x2="600" y2="60" stroke="#f0ede8" stroke-width="1.2" />
-                <line x1="80" y1="114" x2="600" y2="114" stroke="#f0ede8" stroke-width="1.2" />
-                <line x1="80" y1="168" x2="600" y2="168" stroke="#f0ede8" stroke-width="1.2" />
-                <line x1="80" y1="222" x2="600" y2="222" stroke="#f0ede8" stroke-width="1.2" />
-                <line x1="80" y1="276" x2="600" y2="276" stroke="#f0ede8" stroke-width="1.2" />
-                <line x1="80" y1="330" x2="600" y2="330" stroke="#f0ede8" stroke-width="1.2" />
-
-                <!-- Vertical Stage Guidelines (Dashed) -->
-                <line x1="140" y1="60" x2="140" y2="330" stroke="#e8e5de" stroke-width="1" stroke-dasharray="3,3" />
-                <line x1="280" y1="60" x2="280" y2="330" stroke="#e8e5de" stroke-width="1" stroke-dasharray="3,3" />
-                <line x1="440" y1="60" x2="440" y2="330" stroke="#e8e5de" stroke-width="1" stroke-dasharray="3,3" />
-                <line x1="600" y1="60" x2="600" y2="330" stroke="#e8e5de" stroke-width="1" stroke-dasharray="3,3" />
+              <svg viewBox="0 0 740 330" xmlns="http://www.w3.org/2000/svg">
+                <!-- Subtle horizontal grid lines -->
+                <line x1="60" y1="50" x2="520" y2="50" stroke="#f0ede8" stroke-width="1" />
+                <line x1="60" y1="105" x2="520" y2="105" stroke="#f0ede8" stroke-width="1" />
+                <line x1="60" y1="160" x2="520" y2="160" stroke="#f0ede8" stroke-width="1" />
+                <line x1="60" y1="215" x2="520" y2="215" stroke="#f0ede8" stroke-width="1" />
+                <line x1="60" y1="270" x2="520" y2="270" stroke="#f0ede8" stroke-width="1" />
 
                 <!-- Axes -->
-                <line x1="80" y1="45" x2="80" y2="330" stroke="#a8a6a1" stroke-width="1.5" />
-                <line x1="80" y1="330" x2="615" y2="330" stroke="#a8a6a1" stroke-width="1.5" />
+                <line x1="60" y1="40" x2="60" y2="270" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="60" y1="270" x2="530" y2="270" stroke="#c4c2be" stroke-width="1.2" />
 
-                <!-- Y-Axis Labels (0% to 50%) -->
-                <text x="68" y="64" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="600">50%</text>
-                <text x="68" y="118" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">40%</text>
-                <text x="68" y="172" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">30%</text>
-                <text x="68" y="226" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">20%</text>
-                <text x="68" y="280" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">10%</text>
-                <text x="68" y="334" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="600">0%</text>
+                <!-- Y-Axis Labels -->
+                <text x="50" y="54" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">50%</text>
+                <text x="50" y="109" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">40%</text>
+                <text x="50" y="164" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">30%</text>
+                <text x="50" y="219" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">20%</text>
+                <text x="50" y="274" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">0%</text>
 
-                <!-- X-Axis Labels & Effort Tiers -->
-                <text x="140" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">Low Effort</text>
-                <text x="140" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#706e6b">1-Shot Pass</text>
+                <!-- X-Axis Labels -->
+                <text x="110" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5e5c5a">Low</text>
+                <text x="240" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5e5c5a">Medium</text>
+                <text x="380" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5e5c5a">High</text>
+                <text x="510" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1c1a17">Max Effort</text>
 
-                <text x="280" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">Medium</text>
-                <text x="280" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#706e6b">3-Sample Best</text>
-
-                <text x="440" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1c1a17">High Effort</text>
-                <text x="440" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#706e6b">8-Sample Audit</text>
-
-                <text x="600" y="352" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#5677ea">Max Effort</text>
-                <text x="600" y="367" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="500" fill="#5677ea">Council Consensus</text>
-
-                <!-- X-Axis Title -->
-                <text x="370" y="392" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#706e6b">Autonomous Reasoning Compute Depth & Multi-Engine Verification →</text>
-
-                <!-- GRADIENT AREA FILLS -->
-                <path d="M 140 183 C 210 156, 230 138, 280 130 C 340 120, 390 98, 440 92 C 500 85, 550 67, 600 64 L 600 330 L 140 330 Z" fill="url(#sonic22Gradient)" />
-                <path d="M 140 225 C 210 191, 230 166, 280 157 C 340 146, 390 118, 440 110 C 500 101, 550 87, 600 84 L 600 330 L 140 330 Z" fill="url(#sonicCodeGradient)" />
-
-                <!-- CURVES & INTERMEDIATE DATA POINTS -->
+                <!-- Curves -->
 
                 <!-- 1. Sonic Thinking 1.8 (Slate Gray) -->
-                <path d="M 140 281 C 210 267, 230 257, 280 253 C 340 248, 390 234, 440 230 C 500 226, 550 219, 600 217" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,4" />
-                <circle cx="140" cy="281" r="3" fill="#94a3b8" />
-                <circle cx="280" cy="253" r="3" fill="#94a3b8" />
-                <circle cx="440" cy="230" r="3" fill="#94a3b8" />
-                <circle cx="600" cy="217" r="4.5" fill="#94a3b8" />
-                <text x="612" y="221" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#94a3b8">Sonic 1.8 (21.0%)</text>
+                <path d="M 110 240 C 180 226, 240 216, 380 200 C 440 192, 480 188, 510 186" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,3" />
+                <circle cx="510" cy="186" r="4" fill="#94a3b8" />
+                <text x="525" y="190" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#94a3b8">Sonic 1.8 (21.0%)</text>
 
                 <!-- 2. Sonic Thinking 2.0 (Charcoal) -->
-                <path d="M 140 263 C 210 243, 230 228, 280 223 C 340 217, 390 201, 440 195 C 500 189, 550 178, 600 176" fill="none" stroke="#4b5563" stroke-width="2.2" />
-                <circle cx="140" cy="263" r="3.5" fill="#4b5563" />
-                <circle cx="280" cy="223" r="3.5" fill="#4b5563" />
-                <circle cx="440" cy="195" r="4" fill="#4b5563" />
-                <circle cx="600" cy="176" r="5" fill="#4b5563" />
-                <text x="612" y="180" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#4b5563">Sonic 2.0 (28.5%)</text>
+                <path d="M 110 220 C 180 198, 240 182, 380 162 C 440 155, 480 152, 510 150" fill="none" stroke="#4b5563" stroke-width="2" />
+                <circle cx="510" cy="150" r="4.5" fill="#4b5563" />
+                <text x="525" y="154" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#4b5563">Sonic 2.0 (28.5%)</text>
 
                 <!-- 3. Sonic Thinking 2.1 (Emerald Green) -->
-                <path d="M 140 244 C 210 219, 230 200, 280 194 C 340 187, 390 170, 440 163 C 500 156, 550 145, 600 143" fill="none" stroke="#059669" stroke-width="2.5" />
-                <circle cx="140" cy="244" r="4" fill="#059669" />
-                <circle cx="280" cy="194" r="4" fill="#059669" />
-                <circle cx="440" cy="163" r="4.5" fill="#059669" />
-                <circle cx="600" cy="143" r="5.5" fill="#059669" />
-                <text x="612" y="147" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#059669">Sonic 2.1 (34.6%)</text>
+                <path d="M 110 195 C 180 168, 240 150, 380 130 C 440 122, 480 118, 510 116" fill="none" stroke="#059669" stroke-width="2.2" />
+                <circle cx="510" cy="116" r="4.5" fill="#059669" />
+                <text x="525" y="120" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#059669">Sonic 2.1 (34.6%)</text>
 
-                <!-- 4. Sonic Code 1.2 (Coral Orange - #2 RANKED SPECIALIST) -->
-                <path d="M 140 225 C 210 191, 230 166, 280 157 C 340 146, 390 118, 440 110 C 500 101, 550 87, 600 84" fill="none" stroke="#ea580c" stroke-width="3" />
-                <circle cx="140" cy="225" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
-                <text x="140" y="215" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ea580c">19.5%</text>
+                <!-- 4. Sonic Code 1.2 (Coral Orange - #2) -->
+                <path d="M 110 180 C 180 142, 240 114, 380 88 C 440 76, 480 70, 510 68" fill="none" stroke="#ea580c" stroke-width="2.8" />
+                <circle cx="510" cy="68" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
+                <text x="525" y="72" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ea580c">Sonic Code 1.2 (45.5%)</text>
 
-                <circle cx="280" cy="157" r="4.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
-                <text x="280" y="147" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ea580c">32.0%</text>
-
-                <circle cx="440" cy="110" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
-                <text x="440" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#ea580c">40.8%</text>
-
-                <circle cx="600" cy="84" r="6.5" fill="#ea580c" stroke="#ffffff" stroke-width="2" />
-                <!-- Callout badge for Sonic Code 1.2 -->
-                <g transform="translate(612, 72)">
-                  <rect x="0" y="0" width="156" height="24" rx="6" fill="#ea580c" />
-                  <text x="78" y="16" fill="#ffffff" font-family="Inter, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Sonic Code 1.2 (45.5%) #2</text>
-                </g>
-
-                <!-- 5. Sonic Thinking 2.2 (Sapphire Blue - #1 APEX FLAGSHIP) -->
-                <path d="M 140 183 C 210 156, 230 138, 280 130 C 340 120, 390 98, 440 92 C 500 85, 550 67, 600 64" fill="none" stroke="#5677ea" stroke-width="3.6" />
-                
-                <circle cx="140" cy="183" r="5" fill="#5677ea" stroke="#ffffff" stroke-width="1.5" />
-                <text x="140" y="173" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">27.2%</text>
-
-                <circle cx="280" cy="130" r="5" fill="#5677ea" stroke="#ffffff" stroke-width="1.5" />
-                <text x="280" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">37.0%</text>
-
-                <circle cx="440" cy="92" r="5.5" fill="#5677ea" stroke="#ffffff" stroke-width="1.5" />
-                <text x="440" y="82" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">44.1%</text>
-
-                <circle cx="600" cy="64" r="7.5" fill="#5677ea" stroke="#ffffff" stroke-width="2.5" />
-                <!-- Callout badge for Sonic Thinking 2.2 -->
-                <g transform="translate(612, 45)">
-                  <rect x="0" y="0" width="156" height="26" rx="6" fill="#5677ea" />
-                  <text x="78" y="17" fill="#ffffff" font-family="Inter, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">Sonic 2.2: 49.3% ★ SOTA</text>
-                </g>
+                <!-- 5. Sonic Thinking 2.2 (Sapphire Blue - #1) -->
+                <path d="M 110 125 C 180 102, 240 85, 380 62 C 440 54, 480 50, 510 48" fill="none" stroke="#5677ea" stroke-width="3.2" />
+                <circle cx="510" cy="48" r="6" fill="#5677ea" stroke="#ffffff" stroke-width="2" />
+                <text x="525" y="52" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#5677ea">Sonic 2.2 (49.3%) ★</text>
               </svg>
             </div>
 
-            <!-- Key Insight Metric Boxes -->
-            <div class="benchmark-metrics-grid">
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #5677ea;">49.3%</span>
-                <div class="benchmark-metric-title">FrontierCode 2.0 Apex</div>
-                <p class="benchmark-metric-desc">Zero-human intervention merge rate on real open-source codebases, leading all frontier models.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #ea580c;">45.5%</span>
-                <div class="benchmark-metric-title">#2 Specialized Code</div>
-                <p class="benchmark-metric-desc">Sonic Code 1.2 secures the #2 global ranking with 2.8× faster inference velocity.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #059669;">+22.1%</span>
-                <div class="benchmark-metric-title">Council Test-Time Gain</div>
-                <p class="benchmark-metric-desc">Performance scales dramatically from 27.2% (1-shot) to 49.3% under 20-engine verification.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #1c1a17;">73.8%</span>
-                <div class="benchmark-metric-title">SWE-bench Verified</div>
-                <p class="benchmark-metric-desc">Accurately fixes complex GitHub issues with end-to-end multi-file test suite verification.</p>
-              </div>
-            </div>
-
-            <!-- Detailed Benchmark Comparison Table -->
-            <div class="benchmark-details-table-wrapper">
-              <table class="benchmark-details-table">
-                <thead>
-                  <tr>
-                    <th>Model</th>
-                    <th>FrontierCode 2.0 (Max)</th>
-                    <th>Pass@1 (1-Shot)</th>
-                    <th>SWE-bench Verified</th>
-                    <th>GDPval-AA Elo</th>
-                    <th>Council / Architecture</th>
-                    <th>Primary Domain</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr class="highlight-row-apex">
-                    <td><strong>Sonic Thinking 2.2</strong> <span class="badge-apex">Apex SOTA</span></td>
-                    <td><strong style="color: #5677ea;">49.3%</strong></td>
-                    <td>27.2%</td>
-                    <td><strong>73.8%</strong></td>
-                    <td><strong style="color: #5677ea;">1920</strong></td>
-                    <td>2-Stage, 20-Engine Council</td>
-                    <td>General Frontier Reasoning, Live Feeds & File Creation</td>
-                  </tr>
-                  <tr class="highlight-row-second">
-                    <td><strong>Sonic Code 1.2</strong> <span class="badge-rank2">#2 Ranked</span></td>
-                    <td><strong style="color: #ea580c;">45.5%</strong></td>
-                    <td>19.5%</td>
-                    <td>68.2%</td>
-                    <td><strong style="color: #ea580c;">1820</strong></td>
-                    <td>Dual-Pass Neural Synthesizer</td>
-                    <td>Algorithmic Software Engineering & Terminal Workflows</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sonic Thinking 2.1</strong></td>
-                    <td>34.6%</td>
-                    <td>16.0%</td>
-                    <td>54.1%</td>
-                    <td>1790</td>
-                    <td>15-Engine Neural Council</td>
-                    <td>Deep Context Memory & Adversarial Auditing</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sonic Thinking 2.0</strong></td>
-                    <td>28.5%</td>
-                    <td>12.5%</td>
-                    <td>46.7%</td>
-                    <td>1750</td>
-                    <td>10-Engine Quantum Fusion</td>
-                    <td>Tabular Reasoning & Strict Identity Foundation</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Sonic Thinking 1.8</strong></td>
-                    <td>21.0%</td>
-                    <td>9.0%</td>
-                    <td>38.4%</td>
-                    <td>1700</td>
-                    <td>Unified Multimodal Core</td>
-                    <td>Direct Text-to-Image Synthesis & Creative Generation</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
             <p class="graph-caption">
-              <strong>FrontierCode 2.0 Methodology:</strong> Assesses whether autonomous AI-generated pull requests successfully resolve complex real-world repository issues and pass automated integration testing without human code intervention. <strong>Sonic Thinking 2.2</strong> sets the world state-of-the-art at 49.3%, while <strong>Sonic Code 1.2</strong> ranks #2 worldwide at 45.5% with high-throughput terminal efficiency.
+              FrontierCode 2.0 evaluates autonomous open-source repository merge accuracy across real-world software engineering tasks. Sonic Thinking 2.2 leads at <strong>49.3%</strong>, with Sonic Code 1.2 ranking second at <strong>45.5%</strong>.
             </p>
           </div>
         </div>
@@ -428,33 +268,6 @@
                   </div>
                   <span class="chart-value">1700</span>
                 </div>
-              </div>
-            </div>
-
-            <!-- Detailed Sub-Domain Elo Breakdown Grid -->
-            <div class="benchmark-metrics-grid" style="margin-top: 2rem;">
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #5677ea;">1945 Elo</span>
-                <div class="benchmark-metric-title">Complex STEM & Physics</div>
-                <p class="benchmark-metric-desc">Rigorous 5-step derivations and strict SI textbook notation across advanced mathematics and quantum physics.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #ea580c;">1890 Elo</span>
-                <div class="benchmark-metric-title">Polyglot Software Architecture</div>
-                <p class="benchmark-metric-desc">Multi-file refactoring, formal verification, and asynchronous concurrency across C++, Rust, and Python.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #059669;">1910 Elo</span>
-                <div class="benchmark-metric-title">Real-Time Knowledge & Finance</div>
-                <p class="benchmark-metric-desc">Grounded in live crypto, forex, equities, and breaking global news feeds with zero cutoff blindness.</p>
-              </div>
-
-              <div class="benchmark-metric-box">
-                <span class="benchmark-metric-val" style="color: #1c1a17;">1885 Elo</span>
-                <div class="benchmark-metric-title">Universal Document Output</div>
-                <p class="benchmark-metric-desc">Production compilation of native PDF, DOCX, XLSX, and PPTX reports with embedded visual styling.</p>
               </div>
             </div>
           </div>
