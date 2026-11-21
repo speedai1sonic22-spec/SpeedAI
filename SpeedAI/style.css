@@ -432,216 +432,49 @@ a:hover {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
 
-/* FrontierCode & Benchmark Tabs (Sonic & SpeedAI Aesthetic) */
-.frontier-tabs-container {
+/* Simple Benchmark Toggle Tabs */
+.simple-benchmark-tabs {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 960px;
-  margin: 2.5rem auto 1.5rem;
-  padding: 0 0.5rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-.frontier-tabs-list {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 0.75rem;
-  white-space: nowrap;
+  margin: 0 auto 2rem;
+  max-width: 420px;
 }
 
-.frontier-tab-btn {
-  background: rgba(28, 26, 23, 0.05);
-  border: 1px solid transparent;
+.simple-benchmark-tab {
+  flex: 1;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: rgba(28, 26, 23, 0.04);
+  color: var(--text-secondary);
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--text-secondary);
   cursor: pointer;
-  padding: 0.55rem 1.15rem;
-  border-radius: 9999px;
   transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
-  position: relative;
+  text-align: center;
 }
 
-.frontier-tab-btn:hover {
+.simple-benchmark-tab:hover {
   color: var(--text-color);
-  background: rgba(86, 119, 234, 0.1);
+  background: rgba(86, 119, 234, 0.08);
 }
 
-.frontier-tab-btn.active {
+.simple-benchmark-tab.active {
   background: #5677ea !important;
   color: #ffffff !important;
+  border-color: #5677ea;
   font-weight: 600;
-  border-color: #5677ea;
-  box-shadow: 0 4px 14px rgba(86, 119, 234, 0.35);
+  box-shadow: 0 4px 14px rgba(86, 119, 234, 0.3);
 }
 
-.frontier-add-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background: #ffffff;
-  color: var(--text-secondary);
-  font-size: 1.15rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-  margin-left: 1rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+.benchmark-view {
+  animation: viewFade 0.3s ease;
 }
 
-.frontier-add-btn:hover {
-  background: #5677ea;
-  border-color: #5677ea;
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-/* Frontier Card (Styled to match SpeedAI / Sonic cards) */
-.frontier-card {
-  max-width: 960px;
-  margin: 0 auto;
-  background: #ffffff;
-  border: 1.5px solid rgba(86, 119, 234, 0.2);
-  border-radius: 20px;
-  padding: 2.25rem 2.5rem 2rem;
-  box-shadow: 0 25px 60px -15px rgba(86, 119, 234, 0.1), 0 0 0 1px rgba(86, 119, 234, 0.05);
-  position: relative;
-}
-
-.frontier-card-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.frontier-card-title {
-  font-family: var(--font-sans);
-  font-size: 1.45rem;
-  font-weight: 700;
-  color: var(--text-color);
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-.frontier-cost-badge {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.frontier-download-btn {
-  background: #faf8f5;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 6px 9px;
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-}
-
-.frontier-download-btn:hover {
-  background: rgba(86, 119, 234, 0.1);
-  color: #5677ea;
-  border-color: #5677ea;
-  transform: translateY(-1px);
-}
-
-/* Legend */
-.frontier-legend {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-color);
-}
-
-.legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-
-.legend-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  display: inline-block;
-  box-shadow: 0 0 0 1.5px rgba(28, 26, 23, 0.6);
-}
-
-.dot-sonic22 { background-color: #5677ea; box-shadow: 0 0 0 2px rgba(86, 119, 234, 0.35); }
-.dot-code12 { background-color: #ea580c; box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.35); }
-.dot-sonic21 { background-color: #059669; box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.35); }
-.dot-sonic20 { background-color: #4b5563; box-shadow: 0 0 0 2px rgba(75, 85, 99, 0.35); }
-.dot-sonic18 { background-color: #94a3b8; box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.35); }
-
-/* SVG Chart wrapper */
-.frontier-svg-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  position: relative;
-  -webkit-overflow-scrolling: touch;
-}
-
-.frontier-svg-wrapper svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  min-width: 620px;
-}
-
-.chart-point {
-  cursor: pointer;
-  transition: r 0.15s ease;
-}
-
-.chart-point:hover {
-  r: 8;
-}
-
-.frontier-caption {
-  max-width: 960px;
-  margin: 1.35rem auto 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  text-align: left;
-  padding: 0 0.5rem;
-}
-
-/* Tab panes switching */
-.benchmark-tab-pane {
-  display: none;
-  animation: tabFadeIn 0.3s ease;
-}
-
-.benchmark-tab-pane.active {
-  display: block;
-}
-
-@keyframes tabFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -1214,37 +1047,16 @@ a:hover {
     gap: var(--spacing-lg);
   }
 
-  /* Frontier Card Mobile Adjustments */
-  .frontier-tabs-container {
-    margin: 1.5rem auto 1rem;
-    padding: 0 0.25rem;
+  /* Simple Benchmark Tabs on Mobile */
+  .simple-benchmark-tabs {
+    margin: 0 auto 1.5rem;
+    padding: 0 0.5rem;
+    max-width: 100%;
   }
 
-  .frontier-tabs-list {
-    gap: 1.15rem;
-  }
-
-  .frontier-tab-btn {
+  .simple-benchmark-tab {
     font-size: 0.85rem;
-  }
-
-  .frontier-card {
-    padding: 1.25rem 1rem;
-    border-radius: 16px;
-  }
-
-  .frontier-legend {
-    justify-content: flex-start;
-    gap: 0.75rem 1rem;
-    font-size: 0.775rem;
-  }
-
-  .frontier-card-title {
-    font-size: 1.15rem;
-  }
-
-  .frontier-caption {
-    font-size: 0.825rem;
+    padding: 0.55rem 0.75rem;
   }
 
   /* Stats Grid */

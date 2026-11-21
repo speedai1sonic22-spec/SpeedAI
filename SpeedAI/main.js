@@ -221,26 +221,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // Run check on load
   checkSubmissionState();
 
-  // --- FrontierCode & Benchmark Tabs Switching ---
-  const frontierTabBtns = document.querySelectorAll(".frontier-tab-btn");
-  const benchmarkPanes = document.querySelectorAll(".benchmark-tab-pane");
+  // --- Simple Benchmark Switcher ---
+  const benchmarkTabs = document.querySelectorAll(".simple-benchmark-tab");
+  const benchmarkViews = document.querySelectorAll(".benchmark-view");
 
-  frontierTabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetTabId = btn.getAttribute("data-tab");
+  benchmarkTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-target");
 
-      frontierTabBtns.forEach((b) => {
-        b.classList.remove("active");
-        b.setAttribute("aria-selected", "false");
-      });
-      btn.classList.add("active");
-      btn.setAttribute("aria-selected", "true");
+      benchmarkTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
 
-      benchmarkPanes.forEach((pane) => {
-        if (pane.id === `tab-${targetTabId}`) {
-          pane.classList.add("active");
+      benchmarkViews.forEach((view) => {
+        if (view.id === target) {
+          view.style.display = "block";
         } else {
-          pane.classList.remove("active");
+          view.style.display = "none";
         }
       });
     });

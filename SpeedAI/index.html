@@ -105,189 +105,83 @@
 
     <section id="benchmark" class="benchmark-section">
       <div class="benchmark-container fade-in-up">
-        <h2 class="section-title text-center">Rigorous Benchmarks & Model Evaluations</h2>
-        <p class="section-paragraph text-center" style="max-width: 820px; margin: 0 auto var(--spacing-lg);">
-          Comprehensive evolutionary evaluation across SpeedAI's flagship models: comparing <strong>Sonic Thinking 2.2</strong>, <strong>Sonic Code 1.2</strong>, <strong>Sonic Thinking 2.1</strong>, <strong>Sonic Thinking 2.0</strong>, and <strong>Sonic Thinking 1.8</strong> across autonomous agentic coding, reasoning economics, and knowledge work.
+        <h2 class="section-title text-center">Model Benchmarks</h2>
+        <p class="section-paragraph text-center" style="max-width: 720px; margin: 0 auto 1.75rem;">
+          Evaluating SpeedAI's evolution across autonomous agentic coding (FrontierCode 2.0) and complex reasoning (GDPval-AA Elo):
         </p>
 
-        <!-- Benchmark Navigation Tabs -->
-        <div class="frontier-tabs-container">
-          <div class="frontier-tabs-list" role="tablist">
-            <button class="frontier-tab-btn active" data-tab="frontier-code" role="tab" aria-selected="true">
-              Agentic coding: FrontierCode 2.0
-            </button>
-            <button class="frontier-tab-btn" data-tab="elo-scores" role="tab" aria-selected="false">
-              Knowledge work: GDPval-AA Elo
-            </button>
-            <button class="frontier-tab-btn" data-tab="wandr-search" role="tab" aria-selected="false">
-              Agentic search: WANDR
-            </button>
-            <button class="frontier-tab-btn" data-tab="bench-cad" role="tab" aria-selected="false">
-              Hardware engineering: BenchCAD 2.1
-            </button>
-          </div>
-          <button class="frontier-add-btn" aria-label="Add benchmark evaluation" title="Add benchmark view">+</button>
+        <!-- Clean 2-Pill Switcher -->
+        <div class="simple-benchmark-tabs">
+          <button class="simple-benchmark-tab active" data-target="view-frontier">FrontierCode 2.0</button>
+          <button class="simple-benchmark-tab" data-target="view-elo">GDPval-AA Elo</button>
         </div>
 
-        <!-- TAB 1: FrontierCode 2.0 Accuracy vs. Cost (Active by default) -->
-        <div id="tab-frontier-code" class="benchmark-tab-pane active">
-          <div class="frontier-card">
-            <div class="frontier-card-header">
-              <div>
-                <div style="display: inline-block; background: rgba(86, 119, 234, 0.1); color: #5677ea; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 9999px; margin-bottom: 0.45rem;">SpeedAI Official Evaluation</div>
-                <h3 class="frontier-card-title">FrontierCode 2.0</h3>
-              </div>
-              <div class="frontier-cost-badge">
-                <span>Accuracy vs. Execution Cost (USD, Log Scale)</span>
-                <button class="frontier-download-btn" aria-label="Download chart data" title="Download chart data">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Legend (Sonic Model Comparison) -->
-            <div class="frontier-legend">
-              <div class="legend-item"><span class="legend-dot dot-sonic22"></span> Sonic Thinking 2.2 <span style="background: #5677ea; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 3px;">#1 Apex</span></div>
-              <div class="legend-item"><span class="legend-dot dot-code12"></span> Sonic Code 1.2 <span style="background: rgba(234, 88, 12, 0.12); color: #ea580c; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-left: 3px;">#2 Code</span></div>
-              <div class="legend-item"><span class="legend-dot dot-sonic21"></span> Sonic Thinking 2.1</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic20"></span> Sonic Thinking 2.0</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic18"></span> Sonic Thinking 1.8</div>
-            </div>
-
-            <!-- Vector SVG Chart -->
-            <div class="frontier-svg-wrapper">
-              <svg viewBox="0 0 800 430" xmlns="http://www.w3.org/2000/svg">
-                <!-- Background grid lines -->
-                <line x1="90" y1="80" x2="740" y2="80" stroke="#eae8e4" stroke-width="1.2" />
-                <line x1="90" y1="140" x2="740" y2="140" stroke="#eae8e4" stroke-width="1.2" />
-                <line x1="90" y1="200" x2="740" y2="200" stroke="#eae8e4" stroke-width="1.2" />
-                <line x1="90" y1="260" x2="740" y2="260" stroke="#eae8e4" stroke-width="1.2" />
-                <line x1="90" y1="320" x2="740" y2="320" stroke="#eae8e4" stroke-width="1.2" />
-
-                <!-- Y-Axis Line -->
-                <line x1="90" y1="60" x2="90" y2="330" stroke="#706e6b" stroke-width="1.5" />
-                <!-- Break marks on Y axis -->
-                <line x1="84" y1="334" x2="96" y2="328" stroke="#706e6b" stroke-width="1.5" />
-                <line x1="84" y1="338" x2="96" y2="332" stroke="#706e6b" stroke-width="1.5" />
-                <line x1="90" y1="336" x2="90" y2="350" stroke="#706e6b" stroke-width="1.5" />
-
-                <!-- X-Axis Line -->
-                <line x1="90" y1="350" x2="740" y2="350" stroke="#706e6b" stroke-width="1.5" />
-
-                <!-- Y-Axis Ticks & Labels -->
-                <text x="75" y="85" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">50</text>
-                <text x="75" y="145" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">40</text>
-                <text x="75" y="205" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">30</text>
-                <text x="75" y="265" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">20</text>
-                <text x="75" y="325" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">10</text>
-                <text x="75" y="354" text-anchor="end" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">0</text>
-
-                <!-- Y-Axis Title -->
-                <text x="-215" y="32" transform="rotate(-90)" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1c1a17">Score (%)</text>
-
-                <!-- X-Axis Ticks & Labels (Log scale) -->
-                <line x1="175" y1="350" x2="175" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="175" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">0.50</text>
-
-                <line x1="260" y1="350" x2="260" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="260" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">1.00</text>
-
-                <line x1="345" y1="350" x2="345" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="345" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">2.00</text>
-
-                <line x1="455" y1="350" x2="455" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="455" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">5.00</text>
-
-                <line x1="540" y1="350" x2="540" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="540" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">10.00</text>
-
-                <line x1="625" y1="350" x2="625" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="625" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">20.00</text>
-
-                <line x1="710" y1="350" x2="710" y2="356" stroke="#706e6b" stroke-width="1.5" />
-                <text x="710" y="375" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#706e6b">50.00</text>
-
-                <!-- X-Axis Title -->
-                <text x="415" y="412" text-anchor="middle" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" fill="#1c1a17">Execution cost ($)</text>
-
-                <!-- ================= SERIES PATHS & DATA POINTS ================= -->
-
-                <!-- Series 5: Sonic Thinking 1.8 (Slate Gray #94a3b8) -->
-                <path d="M 230 324 C 275 300, 310 285, 350 270 C 390 258, 430 254, 470 252" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="3,3" />
-                <circle cx="230" cy="324" r="5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 10.5% ($0.80)</title></circle>
-                <circle cx="350" cy="270" r="5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 19.5% ($2.10)</title></circle>
-                <circle cx="470" cy="252" r="5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 1.8: 21.0% ($5.50)</title></circle>
-
-                <!-- Series 4: Sonic Thinking 2.0 (Charcoal #4b5563) -->
-                <path d="M 210 300 C 255 270, 290 248, 330 236 C 380 220, 420 216, 470 214 C 505 212, 530 210, 560 210" fill="none" stroke="#4b5563" stroke-width="2.4" />
-                <circle cx="210" cy="300" r="5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 15.0% ($0.70)</title></circle>
-                <circle cx="330" cy="236" r="5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 24.2% ($1.80)</title></circle>
-                <circle cx="470" cy="214" r="5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 27.8% ($5.50)</title></circle>
-                <circle cx="560" cy="210" r="5" fill="#4b5563" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.0: 28.5% ($12.00)</title></circle>
-
-                <!-- Series 3: Sonic Thinking 2.1 (Emerald Green #059669) -->
-                <path d="M 220 270 C 260 230, 295 210, 335 198 C 385 184, 435 178, 480 176 C 510 178, 525 184, 538 189" fill="none" stroke="#059669" stroke-width="2.6" />
-                <circle cx="220" cy="270" r="5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 19.8% ($0.75)</title></circle>
-                <circle cx="335" cy="198" r="5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 30.5% ($1.90)</title></circle>
-                <circle cx="480" cy="176" r="5.5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 34.6% ($6.20)</title></circle>
-                <circle cx="538" cy="189" r="5" fill="#059669" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.1: 32.4% ($11.00)</title></circle>
-
-                <!-- Series 2: Sonic Code 1.2 (Vivid Coral Orange #ea580c - #2 Code) -->
-                <path d="M 130 305 C 175 260, 215 220, 250 200 C 275 185, 295 178, 308 173 C 355 145, 390 128, 420 119 C 470 110, 510 108, 550 107" fill="none" stroke="#ea580c" stroke-width="2.6" />
-                <circle cx="130" cy="305" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 14.8% ($0.70)</title></circle>
-                <circle cx="250" cy="200" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 30.0% ($1.70)</title></circle>
-                <circle cx="308" cy="173" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2 [Low]: 34.6% ($2.40)</title></circle>
-                <g transform="translate(308, 196)">
-                  <rect x="-14" y="-12" width="28" height="15" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1" />
-                  <text x="0" y="-1" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#ea580c">Low</text>
-                </g>
-                <circle cx="420" cy="119" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 43.4% ($5.20)</title></circle>
-                <circle cx="550" cy="107" r="5.5" fill="#ea580c" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Code 1.2: 45.5% ($12.50)</title></circle>
-
-                <!-- Series 1: Sonic Thinking 2.2 (Sapphire Blue #5677ea - APEX FLAGSHIP) -->
-                <path d="M 290 175 C 298 162, 302 156, 308 152 C 350 134, 385 132, 415 131 C 438 120, 452 112, 465 108 C 505 92, 538 84, 570 82 C 635 90, 680 98, 725 103" fill="none" stroke="#5677ea" stroke-width="2.8" />
-                <circle cx="290" cy="175" r="5.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2: 34.2% ($2.10)</title></circle>
-                <circle cx="308" cy="152" r="5.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [Med]: 37.8% ($2.40)</title></circle>
-                <g transform="translate(308, 137)">
-                  <rect x="-14" y="-12" width="28" height="15" rx="4" fill="#eff3fe" stroke="#5677ea" stroke-width="1" />
-                  <text x="0" y="-1" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">Med</text>
-                </g>
-
-                <circle cx="415" cy="131" r="5.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2: 41.5% ($5.00)</title></circle>
-                <circle cx="465" cy="108" r="5.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [High]: 45.4% ($6.80)</title></circle>
-                <g transform="translate(465, 93)">
-                  <rect x="-16" y="-12" width="32" height="15" rx="4" fill="#eff3fe" stroke="#5677ea" stroke-width="1" />
-                  <text x="0" y="-1" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">High</text>
-                </g>
-
-                <circle cx="570" cy="82" r="7.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.5" class="chart-point"><title>Sonic Thinking 2.2 [Xhigh - Apex]: 49.3% ($14.20)</title></circle>
-                <g transform="translate(570, 66)">
-                  <rect x="-20" y="-13" width="40" height="17" rx="5" fill="#5677ea" />
-                  <text x="0" y="-1" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Xhigh</text>
-                </g>
-
-                <circle cx="725" cy="103" r="5.5" fill="#5677ea" stroke="#1c1a17" stroke-width="1.2" class="chart-point"><title>Sonic Thinking 2.2 [Max]: 45.8% ($46.00)</title></circle>
-                <g transform="translate(725, 88)">
-                  <rect x="-16" y="-12" width="32" height="15" rx="4" fill="#eff3fe" stroke="#5677ea" stroke-width="1" />
-                  <text x="0" y="-1" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#5677ea">Max</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-          <p class="frontier-caption">
-            FrontierCode measures whether a model's code changes would be merged by the maintainers of open-source repositories, evaluating autonomous agentic coding, formal verification, and multi-turn refactoring across complex real-world software engineering benchmarks.
-          </p>
-        </div>
-
-        <!-- TAB 2: Knowledge Work GDPval-AA Elo Scores -->
-        <div id="tab-elo-scores" class="benchmark-tab-pane">
+        <!-- VIEW 1: FrontierCode 2.0 (Active by default) -->
+        <div id="view-frontier" class="benchmark-view">
           <div class="custom-chart-wrapper">
             <div class="chart-header">
-              <p class="chart-subtitle">GDPval-AA Elo Scores — SpeedAI Model Evolution</p>
+              <p class="chart-subtitle">FrontierCode 2.0 — Repository Merge & Coding Accuracy (%)</p>
+            </div>
+
+            <div class="chart-bars">
+              <div class="chart-row active-model">
+                <div class="chart-label">Sonic Thinking 2.2</div>
+                <div class="chart-bar-container">
+                  <div class="chart-track">
+                    <div class="chart-bar bg-sonic" style="width: 100%"></div>
+                  </div>
+                  <span class="chart-value">49.3%</span>
+                </div>
+              </div>
+
+              <div class="chart-row">
+                <div class="chart-label">Sonic Code 1.2</div>
+                <div class="chart-bar-container">
+                  <div class="chart-track">
+                    <div class="chart-bar bg-gemini" style="width: 92.3%"></div>
+                  </div>
+                  <span class="chart-value">45.5%</span>
+                </div>
+              </div>
+
+              <div class="chart-row">
+                <div class="chart-label">Sonic Thinking 2.1</div>
+                <div class="chart-bar-container">
+                  <div class="chart-track">
+                    <div class="chart-bar bg-opus" style="width: 70.2%"></div>
+                  </div>
+                  <span class="chart-value">34.6%</span>
+                </div>
+              </div>
+
+              <div class="chart-row">
+                <div class="chart-label">Sonic Thinking 2.0</div>
+                <div class="chart-bar-container">
+                  <div class="chart-track">
+                    <div class="chart-bar bg-gpt" style="width: 57.8%"></div>
+                  </div>
+                  <span class="chart-value">28.5%</span>
+                </div>
+              </div>
+
+              <div class="chart-row">
+                <div class="chart-label">Sonic Thinking 1.8</div>
+                <div class="chart-bar-container">
+                  <div class="chart-track">
+                    <div class="chart-bar" style="background: #a6a5a3; width: 42.6%"></div>
+                  </div>
+                  <span class="chart-value">21.0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: GDPval-AA Elo Scores -->
+        <div id="view-elo" class="benchmark-view" style="display: none;">
+          <div class="custom-chart-wrapper">
+            <div class="chart-header">
+              <p class="chart-subtitle">GDPval-AA Elo Scores — Knowledge Work & Complex Reasoning</p>
             </div>
 
             <div class="chart-bars">
@@ -343,66 +237,6 @@
             </div>
           </div>
         </div>
-
-        <!-- TAB 3: Agentic Search: WANDR -->
-        <div id="tab-wandr-search" class="benchmark-tab-pane">
-          <div class="frontier-card">
-            <div class="frontier-card-header">
-              <div>
-                <div style="display: inline-block; background: rgba(5, 150, 105, 0.1); color: #059669; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 9999px; margin-bottom: 0.45rem;">Information Retrieval</div>
-                <h3 class="frontier-card-title">WANDR Complex Search</h3>
-              </div>
-              <div class="frontier-cost-badge">
-                <span>Multi-hop research depth</span>
-              </div>
-            </div>
-            <div class="frontier-legend">
-              <div class="legend-item"><span class="legend-dot dot-sonic22"></span> Sonic Thinking 2.2 (92.4%)</div>
-              <div class="legend-item"><span class="legend-dot dot-code12"></span> Sonic Code 1.2 (86.1%)</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic21"></span> Sonic Thinking 2.1 (84.5%)</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic20"></span> Sonic Thinking 2.0 (78.2%)</div>
-            </div>
-            <div style="padding: 2rem 1rem; text-align: center; color: var(--text-secondary); line-height: 1.8;">
-              <p style="font-size: 1.1rem; color: var(--text-color); font-weight: 600; margin-bottom: 0.5rem;">
-                Autonomous Multi-Hop Web Navigation & Discovery Retrieval
-              </p>
-              <p style="max-width: 680px; margin: 0 auto; font-size: 0.95rem;">
-                Evaluates a model's ability to recursively search, cross-reference contradictory sources, and verify real-time claims across dynamic web pages without hallucinatory drift.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 4: Hardware Engineering: BenchCAD 2.1 -->
-        <div id="tab-bench-cad" class="benchmark-tab-pane">
-          <div class="frontier-card">
-            <div class="frontier-card-header">
-              <div>
-                <div style="display: inline-block; background: rgba(234, 88, 12, 0.1); color: #ea580c; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 9999px; margin-bottom: 0.45rem;">Spatial & Mechanical Reasoning</div>
-                <h3 class="frontier-card-title">BenchCAD 2.1</h3>
-              </div>
-              <div class="frontier-cost-badge">
-                <span>Parametric CAD synthesis</span>
-              </div>
-            </div>
-            <div class="frontier-legend">
-              <div class="legend-item"><span class="legend-dot dot-sonic22"></span> Sonic Thinking 2.2 (89.5%)</div>
-              <div class="legend-item"><span class="legend-dot dot-code12"></span> Sonic Code 1.2 (85.2%)</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic21"></span> Sonic Thinking 2.1 (79.8%)</div>
-              <div class="legend-item"><span class="legend-dot dot-sonic20"></span> Sonic Thinking 2.0 (72.4%)</div>
-            </div>
-            <div style="padding: 2rem 1rem; text-align: center; color: var(--text-secondary); line-height: 1.8;">
-              <p style="font-size: 1.1rem; color: var(--text-color); font-weight: 600; margin-bottom: 0.5rem;">
-                3D CAD Modeling, Spatial Geometry & Physical Constraint Reasoning
-              </p>
-              <p style="max-width: 680px; margin: 0 auto; font-size: 0.95rem;">
-                BenchCAD 2.1 tests generative code capability for parametric CAD tools, mechanical assembly verification, and physical boundary limit satisfaction in engineering blueprints.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Comparative Review Grid -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
           <div class="research-card" style="border-top: 3px solid #5677ea; background: #fff;">
             <div style="font-weight: 700; color: #5677ea; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">New Flagship • 1920 Elo</div>
