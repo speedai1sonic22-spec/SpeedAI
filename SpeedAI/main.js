@@ -299,7 +299,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, { passive: true });
 
-  // --- Hero Realistic Biological 3D DNA Simulation Canvas ---
+  // --- Hero Planetary Atmospheric Horizon & Solar Starburst Canvas ---
   const heroSection = document.querySelector(".hero-section");
   const liveCanvas = document.getElementById("heroLiveCanvas");
   if (liveCanvas && heroSection) {
@@ -307,7 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let width, height, dpr;
     let animId = null;
 
-    // Mouse tracking with smooth momentum
+    // Smooth mouse parallax tracking
     const mouse = { x: null, y: null, targetX: null, targetY: null };
     let mouseInfluenceX = 0;
     let mouseInfluenceY = 0;
@@ -324,89 +324,60 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.scale(dpr, dpr);
     }
 
-    // Canonical Watson-Crick Base Pair Types
-    // Adenine (Emerald) pairs with Thymine (Aquamarine/Cyan) - 2 H-bonds
-    // Guanine (Sapphire Blue) pairs with Cytosine (Bio Violet) - 3 H-bonds
-    const baseColors = {
-      A: { r: 16, g: 185, b: 129, name: "Adenine" },   // Emerald
-      T: { r: 6, g: 182, b: 212, name: "Thymine" },    // Cyan
-      G: { r: 59, g: 130, b: 246, name: "Guanine" },   // Sapphire Blue
-      C: { r: 139, g: 92, b: 246, name: "Cytosine" }   // Violet
-    };
+    // Faint stars & cosmic dust in the deep space void above the planet
+    const cosmicStars = [];
+    const starCount = 55;
 
-    // Pre-generate biologically authentic base-pair sequence
-    const sequencePairs = [
-      ["A", "T", 2], ["G", "C", 3], ["C", "G", 3], ["A", "T", 2],
-      ["T", "A", 2], ["G", "C", 3], ["A", "T", 2], ["C", "G", 3],
-      ["G", "C", 3], ["T", "A", 2], ["A", "T", 2], ["C", "G", 3],
-      ["T", "A", 2], ["G", "C", 3], ["A", "T", 2], ["C", "G", 3],
-      ["G", "C", 3], ["A", "T", 2], ["T", "A", 2], ["G", "C", 3],
-      ["C", "G", 3], ["A", "T", 2], ["G", "C", 3], ["T", "A", 2],
-      ["A", "T", 2], ["C", "G", 3], ["T", "A", 2], ["G", "C", 3],
-      ["C", "G", 3], ["A", "T", 2], ["G", "C", 3], ["T", "A", 2],
-      ["A", "T", 2], ["C", "G", 3], ["G", "C", 3], ["A", "T", 2],
-      ["T", "A", 2], ["G", "C", 3], ["C", "G", 3], ["A", "T", 2]
-    ];
-
-    // Floating cellular solutes & cytoplasmic micro-ions (living cellular environment)
-    const cellularParticles = [];
-    const particleCount = 28;
-
-    function initParticles() {
-      cellularParticles.length = 0;
-      for (let i = 0; i < particleCount; i++) {
-        cellularParticles.push({
-          x: Math.random() * 1200 - 600,
-          y: Math.random() * 800 - 400,
-          z: Math.random() * 600 - 300,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          vz: (Math.random() - 0.5) * 0.3,
-          radius: Math.random() * 2.2 + 1.2,
-          pulse: Math.random() * Math.PI * 2,
-          pulseSpeed: Math.random() * 0.02 + 0.01,
-          color: Math.random() > 0.5 ? baseColors.A : (Math.random() > 0.5 ? baseColors.G : baseColors.T)
+    function initStars() {
+      cosmicStars.length = 0;
+      for (let i = 0; i < starCount; i++) {
+        cosmicStars.push({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.55,
+          radius: Math.random() * 1.3 + 0.6,
+          baseAlpha: Math.random() * 0.45 + 0.2,
+          twinkleSpeed: Math.random() * 0.03 + 0.015,
+          twinklePhase: Math.random() * Math.PI * 2,
+          vx: (Math.random() - 0.5) * 0.08
         });
       }
     }
 
-    let angle = 0;
-    const fov = 720; // 3D Camera Field of View
+    let time = 0;
 
-    function project(x, y, z, cx, cy) {
-      const scale = fov / (fov + z);
-      return {
-        x: cx + x * scale,
-        y: cy + y * scale,
-        scale: scale,
-        z: z
-      };
+    // Helper: calculate horizon curve y for a given x
+    function getHorizonY(x, peakY, archDrop) {
+      const normX = (x - width / 2) / (width / 2); // -1 to 1
+      return peakY + (normX * normX) * archDrop + mouseInfluenceY * 10;
     }
 
-    // 3D rotation matrix helper
-    function rotate3D(x, y, z, rotX, rotY, rotZ) {
-      // Rotate around X
-      let cosX = Math.cos(rotX), sinX = Math.sin(rotX);
-      let y1 = y * cosX - z * sinX;
-      let z1 = y * sinX + z * cosX;
+    // Helper: draw tapered diffraction starburst spike
+    function drawSpike(cx, cy, length, baseWidth, angleRad, alpha, colorRgb) {
+      const cos = Math.cos(angleRad);
+      const sin = Math.sin(angleRad);
+      const perpCos = Math.cos(angleRad + Math.PI / 2);
+      const perpSin = Math.sin(angleRad + Math.PI / 2);
 
-      // Rotate around Y
-      let cosY = Math.cos(rotY), sinY = Math.sin(rotY);
-      let x2 = x * cosY + z1 * sinY;
-      let z2 = -x * sinY + z1 * cosY;
+      const tipX = cx + cos * length;
+      const tipY = cy + sin * length;
+      const leftX = cx + perpCos * (baseWidth / 2);
+      const leftY = cy + perpSin * (baseWidth / 2);
+      const rightX = cx - perpCos * (baseWidth / 2);
+      const rightY = cy - perpSin * (baseWidth / 2);
 
-      // Rotate around Z
-      let cosZ = Math.cos(rotZ), sinZ = Math.sin(rotZ);
-      let x3 = x2 * cosZ - y1 * sinZ;
-      let y3 = x2 * sinZ + y1 * cosZ;
-
-      return { x: x3, y: y3, z: z2 };
+      ctx.beginPath();
+      ctx.moveTo(leftX, leftY);
+      ctx.lineTo(tipX, tipY);
+      ctx.lineTo(rightX, rightY);
+      ctx.closePath();
+      ctx.fillStyle = `rgba(${colorRgb}, ${alpha})`;
+      ctx.fill();
     }
 
     function render() {
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth mouse damping
+      // Smooth mouse momentum lerping
       if (mouse.targetX !== null && mouse.targetY !== null) {
         const targetInfluenceX = (mouse.targetX - width / 2) / (width / 2);
         const targetInfluenceY = (mouse.targetY - height / 2) / (height / 2);
@@ -417,269 +388,201 @@ document.addEventListener("DOMContentLoaded", () => {
         mouseInfluenceY += (0 - mouseInfluenceY) * 0.03;
       }
 
-      angle += 0.007; // Natural continuous unwinding of the double helix
+      time += 0.02;
 
-      // Center of the DNA in the hero section
-      const cx = width / 2;
-      const cy = height / 2;
+      // 1. Draw Cosmic Deep Space Stars
+      for (let i = 0; i < cosmicStars.length; i++) {
+        const star = cosmicStars[i];
+        star.x += star.vx;
+        if (star.x < 0) star.x = width;
+        if (star.x > width) star.x = 0;
 
-      // Double helix physical configuration
-      const numRungs = sequencePairs.length;
-      const rungSpacing = Math.max(16, height / (numRungs * 0.78));
-      const helixRadius = Math.min(110, width * 0.12);
-      const startY = -((numRungs - 1) * rungSpacing) / 2;
+        const twinkle = Math.sin(time * star.twinkleSpeed * 10 + star.twinklePhase) * 0.25;
+        const currentAlpha = Math.max(0.1, star.baseAlpha + twinkle);
 
-      // 3D Rotation Angles: tilted diagonally like living macromolecule in cryo-EM / cellular tomogram
-      const tiltZ = -0.38 + mouseInfluenceX * 0.15;
-      const tiltX = 0.32 + mouseInfluenceY * 0.18;
-      const tiltY = mouseInfluenceX * 0.22;
-
-      // Draw queue for Z-sorting (Painter's Algorithm for realistic 3D depth)
-      const renderQueue = [];
-
-      // 1. Process Cytoplasmic Particles
-      for (let i = 0; i < cellularParticles.length; i++) {
-        const p = cellularParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.z += p.vz;
-        p.pulse += p.pulseSpeed;
-
-        // Wrap around bounds
-        if (p.x < -600) p.x = 600;
-        else if (p.x > 600) p.x = -600;
-        if (p.y < -400) p.y = 400;
-        else if (p.y > 400) p.y = -400;
-        if (p.z < -300) p.z = 300;
-        else if (p.z > 300) p.z = -300;
-
-        const rotated = rotate3D(p.x, p.y, p.z, tiltX * 0.3, tiltY * 0.3, tiltZ * 0.3);
-        const proj = project(rotated.x, rotated.y, rotated.z, cx, cy);
-
-        // Alpha modulated by depth and pulse
-        const depthAlpha = Math.max(0.12, Math.min(0.45, 0.25 - rotated.z / 1200));
-        const pulseFactor = 0.8 + Math.sin(p.pulse) * 0.2;
-
-        renderQueue.push({
-          type: "particle",
-          z: rotated.z,
-          draw: () => {
-            ctx.beginPath();
-            ctx.arc(proj.x, proj.y, p.radius * proj.scale * pulseFactor, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${p.color.r}, ${p.color.g}, ${p.color.b}, ${depthAlpha})`;
-            ctx.fill();
-          }
-        });
+        ctx.beginPath();
+        ctx.arc(star.x + mouseInfluenceX * -8, star.y + mouseInfluenceY * -6, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(240, 246, 255, ${currentAlpha})`;
+        ctx.fill();
       }
 
-      // 2. Compute 3D Coordinates for DNA Strands & Nucleotide Base Pairs
-      const strand1Points = [];
-      const strand2Points = [];
-
-      for (let i = 0; i < numRungs; i++) {
-        // Natural B-DNA twist: ~10.5 base pairs per helical turn (0.60 radians per step)
-        const rungAngle = angle + i * 0.52;
-        // Minor & major groove offset (~140° vs 220° for real DNA asymmetry)
-        const strand1Angle = rungAngle;
-        const strand2Angle = rungAngle + Math.PI + 0.18;
-
-        // Subtle biological organic wave flex along helix
-        const organicFlex = Math.sin(angle * 1.5 + i * 0.18) * 8;
-        const localY = startY + i * rungSpacing;
-
-        // 3D coordinates for Strand 1 (Phosphate-Deoxyribose Backbone A)
-        const s1RawX = Math.cos(strand1Angle) * helixRadius + organicFlex;
-        const s1RawZ = Math.sin(strand1Angle) * helixRadius;
-        const s1Rot = rotate3D(s1RawX, localY, s1RawZ, tiltX, tiltY, tiltZ);
-        const s1Proj = project(s1Rot.x, s1Rot.y, s1Rot.z, cx, cy);
-
-        // 3D coordinates for Strand 2 (Phosphate-Deoxyribose Backbone B)
-        const s2RawX = Math.cos(strand2Angle) * helixRadius - organicFlex;
-        const s2RawZ = Math.sin(strand2Angle) * helixRadius;
-        const s2Rot = rotate3D(s2RawX, localY, s2RawZ, tiltX, tiltY, tiltZ);
-        const s2Proj = project(s2Rot.x, s2Rot.y, s2Rot.z, cx, cy);
-
-        strand1Points.push({ proj: s1Proj, rot: s1Rot, raw: { x: s1RawX, y: localY, z: s1RawZ } });
-        strand2Points.push({ proj: s2Proj, rot: s2Rot, raw: { x: s2RawX, y: localY, z: s2RawZ } });
-
-        // Base pair data
-        const pair = sequencePairs[i % sequencePairs.length];
-        const baseA = baseColors[pair[0]];
-        const baseB = baseColors[pair[1]];
-        const numHbonds = pair[2];
-
-        // Central Hydrogen bond junction 3D coordinates
-        const midRotZ = (s1Rot.z + s2Rot.z) / 2;
-
-        // Queue Nucleotide Rung (Base Pair with Hydrogen Bonding)
-        renderQueue.push({
-          type: "rung",
-          z: midRotZ,
-          draw: () => {
-            // Depth modulation: front is brighter & more saturated, back is atmospheric & subdued
-            const depthFactor = Math.max(0.18, Math.min(0.85, 0.52 - midRotZ / 800));
-            const lineWidth = Math.max(1.2, 3.2 * ((s1Proj.scale + s2Proj.scale) / 2));
-
-            // Midpoint where base A and base B meet in hydrogen bonds
-            const midX = (s1Proj.x + s2Proj.x) / 2;
-            const midY = (s1Proj.y + s2Proj.y) / 2;
-
-            // Base 1 segment (Strand 1 to near center)
-            const gap = 0.08; // Molecular hydrogen bond clearance gap
-            const base1EndX = s1Proj.x + (midX - s1Proj.x) * (1 - gap);
-            const base1EndY = s1Proj.y + (midY - s1Proj.y) * (1 - gap);
-
-            ctx.beginPath();
-            ctx.moveTo(s1Proj.x, s1Proj.y);
-            ctx.lineTo(base1EndX, base1EndY);
-            ctx.strokeStyle = `rgba(${baseA.r}, ${baseA.g}, ${baseA.b}, ${depthFactor * 0.95})`;
-            ctx.lineWidth = lineWidth;
-            ctx.lineCap = "round";
-            ctx.stroke();
-
-            // Base 2 segment (Strand 2 to near center)
-            const base2EndX = s2Proj.x + (midX - s2Proj.x) * (1 - gap);
-            const base2EndY = s2Proj.y + (midY - s2Proj.y) * (1 - gap);
-
-            ctx.beginPath();
-            ctx.moveTo(s2Proj.x, s2Proj.y);
-            ctx.lineTo(base2EndX, base2EndY);
-            ctx.strokeStyle = `rgba(${baseB.r}, ${baseB.g}, ${baseB.b}, ${depthFactor * 0.95})`;
-            ctx.lineWidth = lineWidth;
-            ctx.lineCap = "round";
-            ctx.stroke();
-
-            // Hydrogen Bonds: Subtle glowing molecular bridge dots between the two base purine/pyrimidine rings
-            const hBondAlpha = depthFactor * 0.8;
-            ctx.fillStyle = `rgba(255, 255, 255, ${hBondAlpha})`;
-            const hDotRadius = Math.max(1, 1.8 * ((s1Proj.scale + s2Proj.scale) / 2));
-
-            for (let h = 0; h < numHbonds; h++) {
-              const hOffset = (h - (numHbonds - 1) / 2) * 3.5;
-              ctx.beginPath();
-              ctx.arc(midX + hOffset * 0.5, midY + hOffset * 0.8, hDotRadius, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        });
-
-        // Queue Phosphate Backbone Node on Strand 1
-        renderQueue.push({
-          type: "node",
-          z: s1Rot.z,
-          draw: () => {
-            const depthFactor = Math.max(0.2, Math.min(0.95, 0.58 - s1Rot.z / 800));
-            const nodeRadius = Math.max(2.4, 5.2 * s1Proj.scale);
-
-            // Bioluminescent glow for front-facing nodes
-            if (s1Rot.z < 0) {
-              ctx.shadowColor = `rgba(${baseA.r}, ${baseA.g}, ${baseA.b}, ${depthFactor * 0.6})`;
-              ctx.shadowBlur = 8 * s1Proj.scale;
-            } else {
-              ctx.shadowBlur = 0;
-            }
-
-            ctx.beginPath();
-            ctx.arc(s1Proj.x, s1Proj.y, nodeRadius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${baseA.r}, ${baseA.g}, ${baseA.b}, ${depthFactor})`;
-            ctx.fill();
-
-            // Inner phosphate core reflection
-            ctx.beginPath();
-            ctx.arc(s1Proj.x - nodeRadius * 0.28, s1Proj.y - nodeRadius * 0.28, nodeRadius * 0.38, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${depthFactor * 0.85})`;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          }
-        });
-
-        // Queue Phosphate Backbone Node on Strand 2
-        renderQueue.push({
-          type: "node",
-          z: s2Rot.z,
-          draw: () => {
-            const depthFactor = Math.max(0.2, Math.min(0.95, 0.58 - s2Rot.z / 800));
-            const nodeRadius = Math.max(2.4, 5.2 * s2Proj.scale);
-
-            if (s2Rot.z < 0) {
-              ctx.shadowColor = `rgba(${baseB.r}, ${baseB.g}, ${baseB.b}, ${depthFactor * 0.6})`;
-              ctx.shadowBlur = 8 * s2Proj.scale;
-            } else {
-              ctx.shadowBlur = 0;
-            }
-
-            ctx.beginPath();
-            ctx.arc(s2Proj.x, s2Proj.y, nodeRadius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(${baseB.r}, ${baseB.g}, ${baseB.b}, ${depthFactor})`;
-            ctx.fill();
-
-            // Inner phosphate core reflection
-            ctx.beginPath();
-            ctx.arc(s2Proj.x - nodeRadius * 0.28, s2Proj.y - nodeRadius * 0.28, nodeRadius * 0.38, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${depthFactor * 0.85})`;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          }
-        });
+      // 2. Determine Horizon Arc Geometry
+      const gapEl = heroSection.querySelector(".hero-horizon-gap");
+      let horizonPeakY = height * 0.44;
+      if (gapEl) {
+        const gapRect = gapEl.getBoundingClientRect();
+        const heroRect = heroSection.getBoundingClientRect();
+        horizonPeakY = (gapRect.top + gapRect.bottom) / 2 - heroRect.top;
       }
 
-      // 3. Queue Continuous Sugar-Phosphate Backbone Helical Strands
-      for (let i = 0; i < numRungs - 1; i++) {
-        const s1A = strand1Points[i];
-        const s1B = strand1Points[i + 1];
-        const s1MidZ = (s1A.rot.z + s1B.rot.z) / 2;
+      const archDrop = Math.min(65, width * 0.065);
+      const step = 8;
+      const numPoints = Math.ceil((width + 40) / step) + 1;
 
-        renderQueue.push({
-          type: "backbone",
-          z: s1MidZ,
-          draw: () => {
-            const depthFactor = Math.max(0.18, Math.min(0.85, 0.52 - s1MidZ / 800));
-            const width1 = Math.max(1.4, 3.4 * ((s1A.proj.scale + s1B.proj.scale) / 2));
-            ctx.beginPath();
-            ctx.moveTo(s1A.proj.x, s1A.proj.y);
-            ctx.lineTo(s1B.proj.x, s1B.proj.y);
-            ctx.strokeStyle = `rgba(5, 150, 105, ${depthFactor * 0.75})`;
-            ctx.lineWidth = width1;
-            ctx.lineCap = "round";
-            ctx.stroke();
-          }
-        });
+      // 3. Draw Atmospheric Rayleigh Scattering Glow (Upper Blue/Cyan Diffusion)
+      // Layer A: Wide Atmospheric Deep Indigo Haze
+      ctx.save();
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(30, 64, 175, 0.22)";
+      ctx.lineWidth = 60;
+      ctx.lineCap = "round";
+      ctx.stroke();
 
-        const s2A = strand2Points[i];
-        const s2B = strand2Points[i + 1];
-        const s2MidZ = (s2A.rot.z + s2B.rot.z) / 2;
+      // Layer B: Cobalt / Sapphire Atmospheric Glow
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(59, 130, 246, 0.45)";
+      ctx.lineWidth = 32;
+      ctx.stroke();
 
-        renderQueue.push({
-          type: "backbone",
-          z: s2MidZ,
-          draw: () => {
-            const depthFactor = Math.max(0.18, Math.min(0.85, 0.52 - s2MidZ / 800));
-            const width2 = Math.max(1.4, 3.4 * ((s2A.proj.scale + s2B.proj.scale) / 2));
-            ctx.beginPath();
-            ctx.moveTo(s2A.proj.x, s2A.proj.y);
-            ctx.lineTo(s2B.proj.x, s2B.proj.y);
-            ctx.strokeStyle = `rgba(59, 102, 222, ${depthFactor * 0.75})`;
-            ctx.lineWidth = width2;
-            ctx.lineCap = "round";
-            ctx.stroke();
-          }
-        });
+      // Layer C: Radiant Cyan / Electric Blue Near-Limb Scatter
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(96, 165, 250, 0.75)";
+      ctx.lineWidth = 14;
+      ctx.stroke();
+
+      // Layer D: Aquamarine Sharp Outer Edge
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.9)";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // 4. Draw Atmospheric Solar Dawn Rim (Warm Amber / Coral Glow hugging underside of curve)
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop) + 7;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(251, 146, 60, 0.52)";
+      ctx.lineWidth = 18;
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop) + 14;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.24)";
+      ctx.lineWidth = 28;
+      ctx.stroke();
+
+      // 5. Draw Ultra-Crisp White Horizon Limb Core Line
+      ctx.beginPath();
+      for (let i = 0; i <= numPoints; i++) {
+        const x = -20 + i * step;
+        const y = getHorizonY(x, horizonPeakY, archDrop);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.98)";
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = "#93c5fd";
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Draw Rising Stellar Starburst / Solar Lens Flare
+      // Position on the horizon curve (around x = 31% of width, matching reference screenshot)
+      const flareX = width * 0.31 + mouseInfluenceX * 18;
+      const flareY = getHorizonY(flareX, horizonPeakY, archDrop);
+      const flarePulse = 1.0 + Math.sin(time * 2.6) * 0.05;
+
+      // Component A: Giant Radial Solar Corona Backscatter
+      const coronaGrad = ctx.createRadialGradient(flareX, flareY, 0, flareX, flareY, 230 * flarePulse);
+      coronaGrad.addColorStop(0, "rgba(255, 255, 250, 0.96)");
+      coronaGrad.addColorStop(0.08, "rgba(254, 240, 138, 0.85)");
+      coronaGrad.addColorStop(0.22, "rgba(251, 146, 60, 0.5)");
+      coronaGrad.addColorStop(0.42, "rgba(59, 130, 246, 0.24)");
+      coronaGrad.addColorStop(0.75, "rgba(30, 64, 175, 0.08)");
+      coronaGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      ctx.save();
+      ctx.fillStyle = coronaGrad;
+      ctx.beginPath();
+      ctx.arc(flareX, flareY, 230 * flarePulse, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Component B: Anamorphic Horizontal Lens Flare Laser Streak
+      const streakLength = Math.min(380, width * 0.42);
+      const streakGrad = ctx.createLinearGradient(flareX - streakLength, flareY, flareX + streakLength, flareY);
+      streakGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
+      streakGrad.addColorStop(0.35, "rgba(147, 197, 253, 0.4)");
+      streakGrad.addColorStop(0.5, "rgba(255, 255, 255, 0.98)");
+      streakGrad.addColorStop(0.65, "rgba(147, 197, 253, 0.4)");
+      streakGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+      ctx.beginPath();
+      ctx.ellipse(flareX, flareY, streakLength, 2.4 * flarePulse, 0, 0, Math.PI * 2);
+      ctx.fillStyle = streakGrad;
+      ctx.shadowColor = "#60a5fa";
+      ctx.shadowBlur = 12;
+      ctx.fill();
+
+      // Component C: Multi-Point Diffraction Starburst Spikes
+      const spikeAngles = [
+        0, Math.PI / 4, Math.PI / 2, (3 * Math.PI) / 4,
+        Math.PI, (5 * Math.PI) / 4, (3 * Math.PI) / 2, (7 * Math.PI) / 4,
+        Math.PI / 8, (3 * Math.PI) / 8, (5 * Math.PI) / 8, (7 * Math.PI) / 8
+      ];
+
+      for (let s = 0; s < spikeAngles.length; s++) {
+        const isPrimary = s < 8;
+        const length = (isPrimary ? 115 : 65) * flarePulse;
+        const baseWidth = isPrimary ? 8 : 4.5;
+        const alpha = isPrimary ? 0.78 : 0.5;
+        const color = isPrimary ? "255, 255, 255" : "254, 215, 170";
+
+        drawSpike(flareX, flareY, length, baseWidth, spikeAngles[s], alpha, color);
       }
 
-      // 4. Painter's Algorithm: Sort all 3D components by Z (furthest/backmost first)
-      renderQueue.sort((a, b) => b.z - a.z);
+      // Component D: Brilliant White-Hot Solar Core
+      const coreGrad = ctx.createRadialGradient(flareX, flareY, 0, flareX, flareY, 14 * flarePulse);
+      coreGrad.addColorStop(0, "rgba(255, 255, 255, 1.0)");
+      coreGrad.addColorStop(0.4, "rgba(255, 255, 255, 0.95)");
+      coreGrad.addColorStop(0.8, "rgba(254, 240, 138, 0.6)");
+      coreGrad.addColorStop(1, "rgba(251, 146, 60, 0)");
 
-      // 5. Render sorted queue
-      for (let i = 0; i < renderQueue.length; i++) {
-        renderQueue[i].draw();
-      }
+      ctx.beginPath();
+      ctx.arc(flareX, flareY, 14 * flarePulse, 0, Math.PI * 2);
+      ctx.fillStyle = coreGrad;
+      ctx.shadowColor = "#ffffff";
+      ctx.shadowBlur = 24;
+      ctx.fill();
+      ctx.restore();
 
       animId = requestAnimationFrame(render);
     }
 
     function init() {
       resize();
-      initParticles();
+      initStars();
       if (animId) cancelAnimationFrame(animId);
       render();
     }
@@ -688,6 +591,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("resize", () => {
       resize();
+      initStars();
     });
 
     heroSection.addEventListener("mousemove", (e) => {

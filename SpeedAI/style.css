@@ -180,14 +180,15 @@ a:hover {
   text-align: center;
 }
 
-/* Hero Live Interactive Background */
+/* Hero Live Interactive Background - Planetary Atmospheric Horizon Style */
 .hero-has-live-bg {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  background: #faf8f5;
-  border: 1px solid var(--border-color);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.03);
+  background: #030305;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  color: #ffffff;
 }
 
 .hero-live-bg-wrap {
@@ -200,55 +201,7 @@ a:hover {
   pointer-events: none;
   overflow: hidden;
   border-radius: 28px;
-}
-
-/* Biological ambient bioluminescent glow orbs */
-.hero-ambient-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.38;
-  pointer-events: none;
-  animation: orb-drift 16s ease-in-out infinite alternate;
-}
-
-.hero-ambient-orb-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(5, 150, 105, 0.12) 45%, rgba(5, 150, 105, 0) 70%);
-  top: -100px;
-  right: -80px;
-}
-
-.hero-ambient-orb-2 {
-  width: 440px;
-  height: 440px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(2, 132, 199, 0.1) 45%, rgba(14, 165, 233, 0) 70%);
-  bottom: -90px;
-  left: -70px;
-  animation-duration: 20s;
-  animation-direction: alternate-reverse;
-}
-
-.hero-ambient-orb-3 {
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(59, 102, 222, 0.22) 0%, rgba(99, 102, 241, 0.08) 50%, rgba(59, 102, 222, 0) 70%);
-  top: 30%;
-  left: 30%;
-  animation-duration: 14s;
-}
-
-@keyframes orb-drift {
-  0% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(30px, -25px) scale(1.08);
-  }
-  100% {
-    transform: translate(-25px, 20px) scale(0.95);
-  }
+  background: radial-gradient(ellipse at 50% 45%, rgba(12, 16, 28, 0.95) 0%, #030305 85%);
 }
 
 .hero-live-canvas {
@@ -264,8 +217,143 @@ a:hover {
 .hero-content {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 780px;
   margin: 0 auto;
+}
+
+.hero-date {
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title {
+  color: #ffffff;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9);
+}
+
+.hero-brand {
+  color: #7096ff;
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 0 0 30px rgba(112, 150, 255, 0.45);
+}
+
+/* Atmospheric Horizon Dividing Gap */
+.hero-horizon-gap {
+  height: 65px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Announcement Card Directory / Table of Contents (Matching Reference) */
+.hero-toc-list {
+  max-width: 580px;
+  width: 100%;
+  margin: 0.5rem auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+}
+
+.hero-toc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+  transition: all 0.22s ease;
+  padding: 0.2rem 0.25rem;
+  border-radius: 6px;
+}
+
+.hero-toc-row:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateX(3px);
+}
+
+.toc-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.92rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+  width: 2.2rem;
+}
+
+.hero-toc-row:hover .toc-num {
+  color: #60a5fa;
+}
+
+.toc-leader {
+  flex-grow: 1;
+  margin: 0 0.85rem;
+  border-bottom: 2px dotted rgba(255, 255, 255, 0.24);
+  height: 1px;
+  align-self: center;
+  transform: translateY(2px);
+  transition: border-color 0.22s ease;
+}
+
+.hero-toc-row:hover .toc-leader {
+  border-bottom-color: rgba(96, 165, 250, 0.7);
+}
+
+.toc-label {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-toc-row:hover .toc-label {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
+}
+
+.hero-has-live-bg .hero-subtitle {
+  color: rgba(226, 232, 240, 0.86);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  line-height: 1.6;
+}
+
+.hero-has-live-bg .hero-subtitle strong {
+  color: #ffffff;
+}
+
+.hero-has-live-bg .hero-buttons .btn-primary {
+  background: #3b66de;
+  color: #ffffff;
+  border-color: #3b66de;
+  box-shadow: 0 4px 20px rgba(59, 102, 222, 0.45);
+}
+
+.hero-has-live-bg .hero-buttons .btn-primary:hover {
+  background: #2f54c4;
+  box-shadow: 0 6px 26px rgba(59, 102, 222, 0.65);
+}
+
+.hero-has-live-bg .hero-buttons .btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-has-live-bg .hero-buttons .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
 }
 
 .hero-title {
