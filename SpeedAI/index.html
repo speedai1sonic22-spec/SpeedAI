@@ -107,13 +107,14 @@
       <div class="benchmark-container fade-in-up">
         <h2 class="section-title text-center">Model Benchmarks</h2>
         <p class="section-paragraph text-center" style="max-width: 720px; margin: 0 auto 1.75rem;">
-          Evaluating SpeedAI's evolution across autonomous agentic coding (FrontierCode 2.0) and complex reasoning (GDPval-AA Elo):
+          Evaluating SpeedAI's evolution across autonomous agentic coding (FrontierCode 2.0), complex reasoning (GDPval-AA Elo), and command-line scientific discovery (TerminalBench Science 0.1):
         </p>
 
-        <!-- Clean 2-Pill Switcher -->
+        <!-- Clean 3-Pill Switcher -->
         <div class="simple-benchmark-tabs">
           <button class="simple-benchmark-tab active" data-target="view-frontier">FrontierCode 2.0</button>
           <button class="simple-benchmark-tab" data-target="view-elo">GDPval-AA Elo</button>
+          <button class="simple-benchmark-tab" data-target="view-terminal">TerminalBench Science 0.1</button>
         </div>
 
         <!-- VIEW 1: FrontierCode 2.0 Graph (Active by default) -->
@@ -356,6 +357,128 @@
 
             <p class="graph-caption">
               GDPval-AA evaluates complex multi-turn reasoning, expert STEM problem solving, and analytical knowledge work calibrated against blind human preference tournaments.
+            </p>
+          </div>
+        </div>
+
+        <!-- VIEW 3: TerminalBench Science 0.1 -->
+        <div id="view-terminal" class="benchmark-view" style="display: none;">
+          <div class="benchmark-graph-card">
+            <div class="graph-header">
+              <div>
+                <h3 class="graph-title">TerminalBench Science 0.1</h3>
+                <p class="graph-subtitle">Autonomous Terminal Execution Rate (%) on Computational Science & Research Tasks</p>
+              </div>
+            </div>
+
+            <!-- Clean Minimalist Legend -->
+            <div class="graph-legend">
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #3b66de;"></span>
+                <span>Sonic Thinking 2.2</span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #7c3aed;"></span>
+                <span>Sonic Code 2.1</span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #059669;"></span>
+                <span>Sonic Thinking 2.1</span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #475569;"></span>
+                <span>Sonic Thinking 2.0</span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #94a3b8;"></span>
+                <span>Sonic Thinking 1.8</span>
+              </div>
+            </div>
+
+            <!-- Vector Graph in Exact Reference Style (Straight Line Segments & Outlined Nodes) -->
+            <div class="graph-svg-container">
+              <svg viewBox="-28 0 680 345" xmlns="http://www.w3.org/2000/svg">
+                <!-- Y-Axis Title (Left Part) -->
+                <text class="graph-axis-title graph-y-title" transform="translate(-8, 160) rotate(-90)" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#5e5c5a" letter-spacing="0.3px">Score %</text>
+
+                <!-- Subtle full-width horizontal grid lines -->
+                <line x1="50" y1="50" x2="640" y2="50" stroke="#ede9e3" stroke-width="1.2" />
+                <line x1="50" y1="105" x2="640" y2="105" stroke="#ede9e3" stroke-width="1.2" />
+                <line x1="50" y1="160" x2="640" y2="160" stroke="#ede9e3" stroke-width="1.2" />
+                <line x1="50" y1="215" x2="640" y2="215" stroke="#ede9e3" stroke-width="1.2" />
+                <line x1="50" y1="270" x2="640" y2="270" stroke="#ede9e3" stroke-width="1.2" />
+
+                <!-- Minimalist Y-Axis Labels -->
+                <text class="graph-tick-label graph-y-tick" x="42" y="54" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">50%</text>
+                <text class="graph-tick-label graph-y-tick" x="42" y="109" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">40%</text>
+                <text class="graph-tick-label graph-y-tick" x="42" y="164" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">30%</text>
+                <text class="graph-tick-label graph-y-tick" x="42" y="219" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">20%</text>
+                <text class="graph-tick-label graph-y-tick" x="42" y="274" text-anchor="end" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">0%</text>
+
+                <!-- PLOTTED MODELS (Connected Segment Style with Outlined Circular Nodes) -->
+
+                <!-- 1. Sonic Thinking 1.8 (Muted Slate Baseline) -->
+                <path d="M 360 265 L 435 240 L 515 205 L 590 165" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="360" cy="265" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.4" />
+                <circle cx="435" cy="240" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.4" />
+                <circle cx="515" cy="205" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.4" />
+                <circle cx="590" cy="165" r="5.5" fill="#94a3b8" stroke="#1c1a17" stroke-width="1.4" />
+
+                <!-- 2. Sonic Thinking 2.0 (Charcoal Slate) -->
+                <path d="M 330 245 L 410 215 L 495 160 L 580 135" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="330" cy="245" r="6" fill="#475569" stroke="#1c1a17" stroke-width="1.5" />
+                <circle cx="410" cy="215" r="6" fill="#475569" stroke="#1c1a17" stroke-width="1.5" />
+                <circle cx="495" cy="160" r="6" fill="#475569" stroke="#1c1a17" stroke-width="1.5" />
+                <circle cx="580" cy="135" r="6" fill="#475569" stroke="#1c1a17" stroke-width="1.5" />
+
+                <!-- 3. Sonic Thinking 2.1 (Jade Green) -->
+                <path d="M 295 225 L 375 195 L 450 145 L 560 125 L 620 110" fill="none" stroke="#059669" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="295" cy="225" r="6.5" fill="#059669" stroke="#1c1a17" stroke-width="1.6" />
+                <circle cx="375" cy="195" r="6.5" fill="#059669" stroke="#1c1a17" stroke-width="1.6" />
+                <circle cx="450" cy="145" r="7" fill="#059669" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="560" cy="125" r="6.5" fill="#059669" stroke="#1c1a17" stroke-width="1.6" />
+                <circle cx="620" cy="110" r="6.5" fill="#059669" stroke="#1c1a17" stroke-width="1.6" />
+
+                <!-- 4. Sonic Thinking 2.2 (Sapphire Blue - Apex) -->
+                <path d="M 190 180 L 235 165 L 375 112 L 505 78 L 635 55" fill="none" stroke="#3b66de" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="190" cy="180" r="7.5" fill="#3b66de" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="235" cy="165" r="7.5" fill="#3b66de" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="375" cy="112" r="7.5" fill="#3b66de" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="505" cy="78" r="7.5" fill="#3b66de" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="635" cy="55" r="8" fill="#3b66de" stroke="#1c1a17" stroke-width="2" />
+
+                <!-- 5. Sonic Code 2.1 (Deep Violet) -->
+                <path d="M 85 245 L 170 210 L 240 175 L 380 125 L 545 66" fill="none" stroke="#7c3aed" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="85" cy="245" r="7" fill="#7c3aed" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="170" cy="210" r="7" fill="#7c3aed" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="240" cy="175" r="7" fill="#7c3aed" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="380" cy="125" r="7" fill="#7c3aed" stroke="#1c1a17" stroke-width="1.8" />
+                <circle cx="545" cy="66" r="8" fill="#7c3aed" stroke="#1c1a17" stroke-width="2" />
+
+                <!-- X-Axis Cost Ticks (50 to 600 EGP, log scale) -->
+                <line x1="55" y1="270" x2="55" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="217" y1="270" x2="217" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="379" y1="270" x2="379" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="473" y1="270" x2="473" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="540" y1="270" x2="540" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="592" y1="270" x2="592" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+                <line x1="635" y1="270" x2="635" y2="274" stroke="#c4c2be" stroke-width="1.2" />
+
+                <text class="graph-tick-label graph-x-tick" x="55" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">50</text>
+                <text class="graph-tick-label graph-x-tick" x="217" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">100</text>
+                <text class="graph-tick-label graph-x-tick" x="379" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">200</text>
+                <text class="graph-tick-label graph-x-tick" x="473" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">300</text>
+                <text class="graph-tick-label graph-x-tick" x="540" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">400</text>
+                <text class="graph-tick-label graph-x-tick" x="592" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">500</text>
+                <text class="graph-tick-label graph-x-tick" x="635" y="287" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#8c8b88">600</text>
+
+                <!-- X-Axis Label (Lower Part of Graph) -->
+                <text class="graph-axis-title graph-x-title" x="345" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#5e5c5a" letter-spacing="0.3px">Cost per task (EGP, log scale)</text>
+              </svg>
+            </div>
+
+            <p class="graph-caption">
+              TerminalBench Science 0.1 evaluates autonomous terminal agents executing multi-step scientific research tasks, data analysis scripts, and computational science pipelines across command-line environments.
             </p>
           </div>
         </div>
