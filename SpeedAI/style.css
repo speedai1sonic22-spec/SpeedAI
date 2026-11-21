@@ -170,219 +170,49 @@ a:hover {
 
 /* Hero Section */
 .hero-section {
-  position: relative;
   max-width: 1200px;
   margin: 0 auto;
-  padding: calc(var(--spacing-xxl) + 4rem) var(--spacing-lg) var(--spacing-xxl);
+  padding: calc(var(--spacing-xxl) + 2.5rem) var(--spacing-lg) var(--spacing-xxl);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Hero Live Interactive Background - Planetary Atmospheric Horizon Style */
-.hero-has-live-bg {
-  position: relative;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #030305;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
-  color: #ffffff;
+.hero-header {
+  margin-bottom: 2rem;
+  text-align: center;
 }
 
-.hero-live-bg-wrap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: 28px;
-  background: radial-gradient(ellipse at 50% 45%, rgba(12, 16, 28, 0.95) 0%, #030305 85%);
-}
-
-.hero-live-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 780px;
-  margin: 0 auto;
+.hero-title {
+  font-family: var(--font-sans);
+  font-size: clamp(2.15rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-color);
+  margin: 0 0 0.65rem 0;
 }
 
 .hero-date {
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  font-size: 0.82rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #94a3b8;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
   font-weight: 500;
-  margin-bottom: 1.5rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
 }
 
-.hero-title {
-  color: #ffffff;
-  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.9);
-}
-
-.hero-brand {
-  color: #7096ff;
-  font-style: italic;
-  font-weight: 400;
-  text-shadow: 0 0 30px rgba(112, 150, 255, 0.45);
-}
-
-/* Atmospheric Horizon Dividing Gap */
-.hero-horizon-gap {
-  height: 65px;
-  width: 100%;
-  pointer-events: none;
-}
-
-/* Announcement Card Directory / Table of Contents (Matching Reference) */
-.hero-toc-list {
-  max-width: 580px;
-  width: 100%;
-  margin: 0.5rem auto 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  text-align: left;
-}
-
-.hero-toc-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 1.05rem;
-  transition: all 0.22s ease;
-  padding: 0.2rem 0.25rem;
-  border-radius: 6px;
-}
-
-.hero-toc-row:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
-  transform: translateX(3px);
-}
-
-.toc-num {
-  font-family: var(--font-mono, monospace);
-  font-size: 0.92rem;
-  color: #94a3b8;
-  flex-shrink: 0;
-  width: 2.2rem;
-}
-
-.hero-toc-row:hover .toc-num {
-  color: #60a5fa;
-}
-
-.toc-leader {
-  flex-grow: 1;
-  margin: 0 0.85rem;
-  border-bottom: 2px dotted rgba(255, 255, 255, 0.24);
-  height: 1px;
-  align-self: center;
-  transform: translateY(2px);
-  transition: border-color 0.22s ease;
-}
-
-.hero-toc-row:hover .toc-leader {
-  border-bottom-color: rgba(96, 165, 250, 0.7);
-}
-
-.toc-label {
-  flex-shrink: 0;
-  font-size: 1.05rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-align: right;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.hero-toc-row:hover .toc-label {
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(96, 165, 250, 0.5);
-}
-
-.hero-has-live-bg .hero-subtitle {
-  color: rgba(226, 232, 240, 0.86);
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-  line-height: 1.6;
-}
-
-.hero-has-live-bg .hero-subtitle strong {
-  color: #ffffff;
-}
-
-.hero-has-live-bg .hero-buttons .btn-primary {
-  background: #3b66de;
-  color: #ffffff;
-  border-color: #3b66de;
-  box-shadow: 0 4px 20px rgba(59, 102, 222, 0.45);
-}
-
-.hero-has-live-bg .hero-buttons .btn-primary:hover {
-  background: #2f54c4;
-  box-shadow: 0 6px 26px rgba(59, 102, 222, 0.65);
-}
-
-.hero-has-live-bg .hero-buttons .btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.hero-has-live-bg .hero-buttons .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
-  color: #ffffff;
-}
-
-.hero-title {
-  text-shadow: 0 1px 3px rgba(250, 248, 245, 0.9);
+.hero-content {
+  max-width: 760px;
+  margin: 0 auto;
 }
 
 .hero-subtitle {
-  text-shadow: 0 1px 2px rgba(250, 248, 245, 0.9);
-}
-
-.hero-title {
-  font-size: clamp(3rem, 8vw, 6rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  margin-bottom: var(--spacing-lg);
-}
-
-.hero-brand {
-  color: #5677ea;
-  /* Matches logo color */
-  font-style: italic;
-  font-weight: 400;
-}
-
-.hero-subtitle {
-  font-size: clamp(1.125rem, 2vw, 1.5rem);
-  max-width: 600px;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  max-width: 760px;
   margin: 0 auto var(--spacing-xl);
-  line-height: 1.5;
+  line-height: 1.7;
+  color: var(--text-secondary);
 }
 
 /* Buttons */
@@ -451,26 +281,22 @@ a:hover {
 /* Hero Image Visualization */
 .hero-image-container {
   width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-  border-radius: 12px;
+  max-width: 860px;
+  margin: 0 auto 2.5rem;
+  border-radius: 14px;
   overflow: hidden;
-  margin-top: var(--spacing-lg);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
 }
 
 .hero-section .hero-image-container {
-  max-width: 440px;
+  max-width: 860px;
 }
 
 .hero-image {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: multiply;
-  /* Helps the image blend into cream background if it has white */
-  border-radius: 16px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-  animation: simple-float 8s ease-in-out infinite;
+  border-radius: 14px;
 }
 
 @keyframes simple-float {
@@ -1348,10 +1174,25 @@ circle.graph-point:hover {
     padding: calc(61px + 2rem) var(--spacing-md) var(--spacing-xl);
   }
 
+  .hero-header {
+    margin-bottom: 1.5rem;
+  }
+
   .hero-title {
-    font-size: clamp(2.15rem, 8.5vw, 3.25rem);
-    line-height: 1.1;
-    margin-bottom: var(--spacing-sm);
+    font-size: clamp(1.85rem, 7.5vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-date {
+    font-size: 0.875rem;
+  }
+
+  .hero-image-container,
+  .hero-section .hero-image-container {
+    max-width: 100%;
+    margin-bottom: 1.75rem;
+    border-radius: 12px;
   }
 
   .hero-subtitle {
@@ -1360,35 +1201,6 @@ circle.graph-point:hover {
     text-align: left;
     margin: 0 auto var(--spacing-lg);
     padding: 0 0.25rem;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    width: 100%;
-    max-width: 340px;
-    gap: 0.75rem;
-    margin: 0 auto var(--spacing-md);
-  }
-
-  .hero-buttons .btn {
-    width: 100%;
-    min-height: 48px;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    font-size: 1rem;
-    padding: 0.875rem 1.25rem;
-  }
-
-  .hero-availability {
-    font-size: 0.875rem;
-    margin-bottom: var(--spacing-lg);
-  }
-
-  .hero-image-container {
-    margin-top: var(--spacing-md);
-    border-radius: 16px;
   }
 
   /* Sections Padding */
@@ -1748,7 +1560,7 @@ circle.graph-point:hover {
   }
 
   .hero-title {
-    font-size: 2.15rem;
+    font-size: 1.85rem;
   }
 
   .section-title {
