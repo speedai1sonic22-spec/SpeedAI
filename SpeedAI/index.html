@@ -116,64 +116,104 @@
           <button class="simple-benchmark-tab" data-target="view-elo">GDPval-AA Elo</button>
         </div>
 
-        <!-- VIEW 1: FrontierCode 2.0 (Active by default) -->
+        <!-- VIEW 1: FrontierCode 2.0 Graph (Active by default) -->
         <div id="view-frontier" class="benchmark-view">
-          <div class="custom-chart-wrapper">
-            <div class="chart-header">
-              <p class="chart-subtitle">FrontierCode 2.0 — Repository Merge & Coding Accuracy (%)</p>
-            </div>
-
-            <div class="chart-bars">
-              <div class="chart-row active-model">
-                <div class="chart-label">Sonic Thinking 2.2</div>
-                <div class="chart-bar-container">
-                  <div class="chart-track">
-                    <div class="chart-bar bg-sonic" style="width: 100%"></div>
-                  </div>
-                  <span class="chart-value">49.3%</span>
-                </div>
-              </div>
-
-              <div class="chart-row">
-                <div class="chart-label">Sonic Code 1.2</div>
-                <div class="chart-bar-container">
-                  <div class="chart-track">
-                    <div class="chart-bar bg-gemini" style="width: 92.3%"></div>
-                  </div>
-                  <span class="chart-value">45.5%</span>
-                </div>
-              </div>
-
-              <div class="chart-row">
-                <div class="chart-label">Sonic Thinking 2.1</div>
-                <div class="chart-bar-container">
-                  <div class="chart-track">
-                    <div class="chart-bar bg-opus" style="width: 70.2%"></div>
-                  </div>
-                  <span class="chart-value">34.6%</span>
-                </div>
-              </div>
-
-              <div class="chart-row">
-                <div class="chart-label">Sonic Thinking 2.0</div>
-                <div class="chart-bar-container">
-                  <div class="chart-track">
-                    <div class="chart-bar bg-gpt" style="width: 57.8%"></div>
-                  </div>
-                  <span class="chart-value">28.5%</span>
-                </div>
-              </div>
-
-              <div class="chart-row">
-                <div class="chart-label">Sonic Thinking 1.8</div>
-                <div class="chart-bar-container">
-                  <div class="chart-track">
-                    <div class="chart-bar" style="background: #a6a5a3; width: 42.6%"></div>
-                  </div>
-                  <span class="chart-value">21.0%</span>
-                </div>
+          <div class="benchmark-graph-card">
+            <div class="graph-header">
+              <div>
+                <h3 class="graph-title">FrontierCode 2.0</h3>
+                <p class="graph-subtitle">Agentic Coding Accuracy (%) vs. Compute & Execution Effort</p>
               </div>
             </div>
+
+            <!-- Clean Legend -->
+            <div class="graph-legend">
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #5677ea;"></span>
+                <span>Sonic Thinking 2.2 <strong style="color: #5677ea;">(49.3%)</strong></span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #ea580c;"></span>
+                <span>Sonic Code 1.2 <strong style="color: #ea580c;">(45.5%)</strong></span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #059669;"></span>
+                <span>Sonic Thinking 2.1 <strong>(34.6%)</strong></span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #4b5563;"></span>
+                <span>Sonic Thinking 2.0 <strong>(28.5%)</strong></span>
+              </div>
+              <div class="graph-legend-item">
+                <span class="graph-legend-dot" style="background: #94a3b8;"></span>
+                <span>Sonic Thinking 1.8 <strong>(21.0%)</strong></span>
+              </div>
+            </div>
+
+            <!-- Clean Vector SVG Graph -->
+            <div class="graph-svg-container">
+              <svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg">
+                <!-- Subtle Grid lines -->
+                <line x1="80" y1="60" x2="620" y2="60" stroke="#f0ede8" stroke-width="1.2" />
+                <line x1="80" y1="120" x2="620" y2="120" stroke="#f0ede8" stroke-width="1.2" />
+                <line x1="80" y1="180" x2="620" y2="180" stroke="#f0ede8" stroke-width="1.2" />
+                <line x1="80" y1="240" x2="620" y2="240" stroke="#f0ede8" stroke-width="1.2" />
+                <line x1="80" y1="300" x2="620" y2="300" stroke="#f0ede8" stroke-width="1.2" />
+
+                <!-- Axes -->
+                <line x1="80" y1="50" x2="80" y2="300" stroke="#a8a6a1" stroke-width="1.5" />
+                <line x1="80" y1="300" x2="630" y2="300" stroke="#a8a6a1" stroke-width="1.5" />
+
+                <!-- Y-Axis Labels (0% to 50%) -->
+                <text x="68" y="65" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">50%</text>
+                <text x="68" y="125" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">40%</text>
+                <text x="68" y="185" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">30%</text>
+                <text x="68" y="245" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">20%</text>
+                <text x="68" y="304" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="#706e6b" font-weight="500">0%</text>
+
+                <!-- X-Axis Labels (Compute tiers) -->
+                <text x="140" y="325" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#706e6b">Low</text>
+                <text x="270" y="325" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#706e6b">Medium</text>
+                <text x="430" y="325" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#706e6b">High</text>
+                <text x="580" y="325" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#706e6b">Max Effort</text>
+
+                <!-- X-Axis Title -->
+                <text x="360" y="358" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1c1a17">Autonomous Compute & Reasoning Depth →</text>
+
+                <!-- CURVES -->
+
+                <!-- 1. Sonic Thinking 1.8 (Slate Gray) -->
+                <path d="M 140 270 C 210 245, 270 230, 430 215 C 500 210, 550 208, 580 208" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4" />
+                <circle cx="580" cy="208" r="4.5" fill="#94a3b8" />
+                <text x="635" y="212" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#94a3b8">Sonic 1.8 (21.0%)</text>
+
+                <!-- 2. Sonic Thinking 2.0 (Charcoal) -->
+                <path d="M 140 245 C 210 215, 270 195, 430 178 C 500 174, 550 172, 580 171" fill="none" stroke="#4b5563" stroke-width="2.2" />
+                <circle cx="580" cy="171" r="5" fill="#4b5563" />
+                <text x="635" y="175" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#4b5563">Sonic 2.0 (28.5%)</text>
+
+                <!-- 3. Sonic Thinking 2.1 (Emerald Green) -->
+                <path d="M 140 215 C 210 180, 270 162, 430 144 C 500 138, 550 136, 580 136" fill="none" stroke="#059669" stroke-width="2.6" />
+                <circle cx="580" cy="136" r="5" fill="#059669" />
+                <text x="635" y="140" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#059669">Sonic 2.1 (34.6%)</text>
+
+                <!-- 4. Sonic Code 1.2 (Vivid Coral Orange - #2 RANK) -->
+                <path d="M 140 210 C 200 160, 260 130, 350 108 C 440 90, 510 82, 580 82" fill="none" stroke="#ea580c" stroke-width="3" />
+                <circle cx="350" cy="108" r="5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="580" cy="82" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
+                <text x="635" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ea580c">Sonic Code 1.2 (45.5%)</text>
+
+                <!-- 5. Sonic Thinking 2.2 (Sapphire Blue - #1 APEX FLAGSHIP) -->
+                <path d="M 140 138 C 210 115, 270 98, 380 78 C 470 65, 530 63, 580 63" fill="none" stroke="#5677ea" stroke-width="3.5" />
+                <circle cx="380" cy="78" r="5.5" fill="#5677ea" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="580" cy="63" r="7" fill="#5677ea" stroke="#ffffff" stroke-width="2" />
+                <text x="635" y="67" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#5677ea">Sonic 2.2 (49.3%) ★</text>
+              </svg>
+            </div>
+
+            <p class="graph-caption">
+              <strong>FrontierCode 2.0</strong> evaluates whether a model's generated code would be merged into open-source repositories across real-world software engineering benchmarks. <strong>Sonic Thinking 2.2</strong> sets the apex state-of-the-art with a 49.3% merge rate, while <strong>Sonic Code 1.2</strong> achieves a top-tier 45.5% with remarkable inference speed.
+            </p>
           </div>
         </div>
 

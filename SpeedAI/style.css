@@ -438,7 +438,7 @@ a:hover {
   justify-content: center;
   gap: 0.75rem;
   margin: 0 auto 2rem;
-  max-width: 420px;
+  max-width: 440px;
 }
 
 .simple-benchmark-tab {
@@ -476,6 +476,97 @@ a:hover {
 @keyframes viewFade {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Benchmark Graph Card (Simple Vector Graph) */
+.benchmark-graph-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1.5px solid rgba(86, 119, 234, 0.2);
+  border-radius: 20px;
+  padding: 2.25rem 2.5rem 1.75rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+}
+
+.graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.graph-title {
+  font-family: var(--font-sans);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0 0 0.3rem 0;
+  letter-spacing: -0.01em;
+}
+
+.graph-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.graph-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.graph-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.graph-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.graph-svg-container {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+.graph-svg-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  min-width: 620px;
+}
+
+.graph-node {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.graph-node:hover {
+  filter: drop-shadow(0 0 4px rgba(86, 119, 234, 0.5));
+}
+
+.graph-caption {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-top: 1.25rem;
+  text-align: left;
 }
 
 /* Custom CSS Chart for Anthropic style */
@@ -1057,6 +1148,21 @@ a:hover {
   .simple-benchmark-tab {
     font-size: 0.85rem;
     padding: 0.55rem 0.75rem;
+  }
+
+  .benchmark-graph-card {
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+  }
+
+  .graph-legend {
+    justify-content: flex-start;
+    gap: 0.65rem 0.9rem;
+    font-size: 0.775rem;
+  }
+
+  .graph-title {
+    font-size: 1.25rem;
   }
 
   /* Stats Grid */
