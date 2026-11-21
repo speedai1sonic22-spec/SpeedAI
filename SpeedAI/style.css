@@ -560,6 +560,40 @@ a:hover {
   filter: drop-shadow(0 0 4px rgba(86, 119, 234, 0.5));
 }
 
+.effort-node-group {
+  cursor: pointer;
+}
+
+.effort-node-group circle {
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), stroke-width 0.2s ease, filter 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.effort-label {
+  fill: #1c1a17;
+  font-family: Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  pointer-events: all;
+  user-select: none;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), fill 0.2s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.effort-label:hover,
+.effort-node-group:hover .effort-label {
+  transform: scale(1.25);
+  fill: #000000;
+}
+
+.effort-node-group:hover circle {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 5px rgba(59, 102, 222, 0.6));
+}
+
 .graph-caption {
   font-size: 0.85rem;
   color: var(--text-secondary);
