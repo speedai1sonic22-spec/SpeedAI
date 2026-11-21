@@ -299,6 +299,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }, { passive: true });
 
+  // Video Sound Toggle Handler
+  const heroShowcaseVideo = document.getElementById("heroShowcaseVideo");
+  const videoSoundBtn = document.getElementById("videoSoundBtn");
+  if (heroShowcaseVideo && videoSoundBtn) {
+    const mutedIcon = videoSoundBtn.querySelector(".sound-icon-muted");
+    const unmutedIcon = videoSoundBtn.querySelector(".sound-icon-unmuted");
+    videoSoundBtn.addEventListener("click", () => {
+      heroShowcaseVideo.muted = !heroShowcaseVideo.muted;
+      if (heroShowcaseVideo.muted) {
+        if (mutedIcon) mutedIcon.style.display = "inline";
+        if (unmutedIcon) unmutedIcon.style.display = "none";
+      } else {
+        if (mutedIcon) mutedIcon.style.display = "none";
+        if (unmutedIcon) unmutedIcon.style.display = "inline";
+      }
+    });
+  }
+
   // Global selector function
   window.selectRole = (role) => {
     if (roleSelect) {
