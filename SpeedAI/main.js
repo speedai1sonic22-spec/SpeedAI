@@ -316,4 +316,123 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   };
+
+  // --- Benchmark Chart Image Download ---
+  function downloadBenchmarkImage(viewId) {
+    const viewEl = document.getElementById(viewId);
+    if (!viewEl) return;
+
+    const card = viewEl.querySelector(".benchmark-graph-card");
+    const svgEl = viewEl.querySelector("svg");
+    if (!card || !svgEl) return;
+
+    const titleEl = card.querySelector(".graph-title");
+    const subtitleEl = card.querySelector(".graph-subtitle");
+    const titleText = titleEl ? titleEl.textContent.trim() : "SpeedAI Benchmark";
+    const subtitleText = subtitleEl ? subtitleEl.textContent.trim() : "";
+
+    const exportWidth = 1400;
+    const exportHeight = 900;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = exportWidth;
+    canvas.height = exportHeight;
+    const ctx = canvas.getContext("2d");
+
+    // 1. Fill clean background
+    ctx.fillStyle = "#faf8f5";
+    ctx.fillRect(0, 0, exportWidth, exportHeight);
+
+    // 2. Draw card background with border
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#e8e6e1";
+    ctx.lineWidth = 2;
+    if (ctx.roundRect) {
+      ctx.beginPath();
+      ctx.roundRect(30, 30, exportWidth - 60, exportHeight - 60, 24);
+      ctx.fill();
+      ctx.stroke();
+    } else {
+      ctx.fillRect(30, 30, exportWidth - 60, exportHeight - 60);
+      ctx.strokeRect(30, 30, exportWidth - 60, exportHeight - 60);
+    }
+
+    // 3. Header title and subtitle
+    ctx.fillStyle = "#1c1a17";
+    ctx.font = "bold 32px 'Inter', system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(titleText, 70, 95);
+
+    ctx.fillStyle = "#5e5c5a";
+    ctx.font = "16px 'Inter', system-ui, -apple-system, sans-serif";
+    ctx.fillText(subtitleText, 70, 130);
+
+    // 4. Legend items
+    const legends = [
+      { name: "Sonic Thinking 2.2", color: "#3b66de" },
+      { name: "Sonic Thinking 2.1", color: "#059669" },
+      { name: "Sonic Thinking 2.0", color: "#475569" },
+      { name: "Sonic Thinking 1.8", color: "#94a3b8" },
+      { name: "Sonic Code 1.2", color: "#7c3aed" }
+    ];
+
+    let legendX = 70;
+    const legendY = 175;
+    ctx.font = "600 15px 'Inter', system-ui, -apple-system, sans-serif";
+    legends.forEach((item) => {
+      ctx.fillStyle = item.color;
+      ctx.beginPath();
+      ctx.arc(legendX + 6, legendY - 5, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#1c1a17";
+      ctx.fillText(item.name, legendX + 20, legendY);
+      legendX += ctx.measureText(item.name).width + 36;
+    });
+
+    // 5. SpeedAI Watermark / Branding footer
+    ctx.fillStyle = "#8c8b88";
+    ctx.font = "600 14px 'Inter', system-ui, -apple-system, sans-serif";
+    ctx.fillText("SpeedAI • Sonic Thinking 2.2 • speedai1sonic22-spec.github.io", 70, exportHeight - 55);
+
+    // 6. Serialize SVG and draw onto canvas
+    const svgClone = svgEl.cloneNode(true);
+    svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svgClone.setAttribute("width", "100%");
+    svgClone.setAttribute("height", "100%");
+
+    const svgData = new XMLSerializer().serializeToString(svgClone);
+    const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+
+    const img = new Image();
+    img.onload = function () {
+      const graphX = 55;
+      const graphY = 195;
+      const graphW = exportWidth - 110;
+      const graphH = exportHeight - 275;
+
+      ctx.drawImage(img, graphX, graphY, graphW, graphH);
+      URL.revokeObjectURL(url);
+
+      const downloadLink = document.createElement("a");
+      const cleanFileName = titleText.replace(/[^a-zA-Z0-9_-]/g, "_") + "_SpeedAI.png";
+      downloadLink.download = cleanFileName;
+      downloadLink.href = canvas.toDataURL("image/png");
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+    };
+    img.src = url;
+  }
+
+  document.querySelectorAll(".download-chart-btn").forEach((btn) => {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      const targetId = this.getAttribute("data-target");
+      if (targetId) {
+        downloadBenchmarkImage(targetId);
+      }
+    });
+  });
 });
