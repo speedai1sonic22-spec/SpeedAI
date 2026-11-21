@@ -195,11 +195,12 @@ a:hover {
 }
 
 .nav-drawer-inner {
-  max-width: 520px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 1.25rem var(--spacing-md) 1.5rem;
+  padding: 1.25rem var(--spacing-lg) 1.5rem;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.35rem;
 }
 
@@ -209,11 +210,11 @@ a:hover {
   font-weight: 500;
   color: var(--text-color);
   text-decoration: none;
-  padding: 0.85rem 1.25rem;
-  border-radius: 12px;
-  display: flex;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  text-align: left;
   transition: all 0.18s ease;
 }
 
@@ -1180,6 +1181,7 @@ circle.graph-point:hover {
 
   .nav-drawer-inner {
     flex-direction: column;
+    align-items: flex-start;
     gap: 0.25rem;
     padding: 1rem var(--spacing-md);
   }
