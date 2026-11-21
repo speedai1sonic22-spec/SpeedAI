@@ -458,15 +458,15 @@ a:hover {
 
 .simple-benchmark-tab:hover {
   color: var(--text-color);
-  background: rgba(86, 119, 234, 0.08);
+  background: rgba(54, 83, 122, 0.06);
 }
 
 .simple-benchmark-tab.active {
-  background: #5677ea !important;
+  background: #36537a !important;
   color: #ffffff !important;
-  border-color: #5677ea;
+  border-color: #36537a;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(86, 119, 234, 0.3);
+  box-shadow: 0 4px 12px rgba(54, 83, 122, 0.2);
 }
 
 .benchmark-view {
@@ -653,22 +653,21 @@ a:hover {
   text-align: right;
 }
 
-/* Original Chart Colors modified to Anthropic editorial style */
-.bg-opus {
-  background-color: #d1d0ce;
-}
-
+/* Original Chart Colors modified to silent editorial palette */
 .bg-sonic {
-  background-color: #5677ea;
-  /* Matches logo color */
-}
-
-.bg-gpt {
-  background-color: #a6a5a3;
+  background-color: #36537a;
 }
 
 .bg-gemini {
-  background-color: #e6e4dd;
+  background-color: #b85d36;
+}
+
+.bg-opus {
+  background-color: #52735d;
+}
+
+.bg-gpt {
+  background-color: #737373;
 }
 
 @keyframes fill-bar {

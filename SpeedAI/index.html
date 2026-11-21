@@ -126,31 +126,31 @@
               </div>
             </div>
 
-            <!-- Clean Minimalist Legend -->
+            <!-- Clean Minimalist Legend (Silent Tones) -->
             <div class="graph-legend">
               <div class="graph-legend-item">
-                <span class="graph-legend-dot" style="background: #5677ea;"></span>
-                <span>Sonic Thinking 2.2 <strong style="color: #5677ea;">(49.3%)</strong></span>
+                <span class="graph-legend-dot" style="background: #36537a;"></span>
+                <span>Sonic Thinking 2.2 <strong style="color: #36537a;">(49.3%)</strong></span>
               </div>
               <div class="graph-legend-item">
-                <span class="graph-legend-dot" style="background: #ea580c;"></span>
-                <span>Sonic Code 1.2 <strong style="color: #ea580c;">(45.5%)</strong></span>
+                <span class="graph-legend-dot" style="background: #b85d36;"></span>
+                <span>Sonic Code 1.2 <strong style="color: #b85d36;">(45.5%)</strong></span>
               </div>
               <div class="graph-legend-item">
-                <span class="graph-legend-dot" style="background: #059669;"></span>
-                <span>Sonic Thinking 2.1 <strong>(34.6%)</strong></span>
+                <span class="graph-legend-dot" style="background: #52735d;"></span>
+                <span>Sonic Thinking 2.1 <strong style="color: #52735d;">(34.6%)</strong></span>
               </div>
               <div class="graph-legend-item">
-                <span class="graph-legend-dot" style="background: #4b5563;"></span>
+                <span class="graph-legend-dot" style="background: #606060;"></span>
                 <span>Sonic Thinking 2.0 <strong>(28.5%)</strong></span>
               </div>
               <div class="graph-legend-item">
-                <span class="graph-legend-dot" style="background: #94a3b8;"></span>
+                <span class="graph-legend-dot" style="background: #9ca3af;"></span>
                 <span>Sonic Thinking 1.8 <strong>(21.0%)</strong></span>
               </div>
             </div>
 
-            <!-- Minimalist Line-Art Vector Graph -->
+            <!-- Minimalist Line-Art Vector Graph with Silent Palette & Effort Points -->
             <div class="graph-svg-container">
               <svg viewBox="0 0 740 330" xmlns="http://www.w3.org/2000/svg">
                 <!-- Subtle horizontal grid lines -->
@@ -177,37 +177,52 @@
                 <text x="380" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#5e5c5a">High</text>
                 <text x="510" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#1c1a17">Max Effort</text>
 
-                <!-- Curves -->
+                <!-- Curves & Data Points (Low, Medium, High, Max Effort) -->
 
-                <!-- 1. Sonic Thinking 1.8 (Slate Gray) -->
-                <path d="M 110 240 C 180 226, 240 216, 380 200 C 440 192, 480 188, 510 186" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,3" />
-                <circle cx="510" cy="186" r="4" fill="#94a3b8" />
-                <text x="525" y="190" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#94a3b8">Sonic 1.8 (21.0%)</text>
+                <!-- 1. Sonic Thinking 1.8 (Silent Taupe Slate) -->
+                <path d="M 110 228 C 160 219, 200 211, 240 206 C 290 200, 340 191, 380 187 C 420 183, 470 180, 510 177" fill="none" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="3,3" />
+                <circle cx="110" cy="228" r="2.8" fill="#9ca3af" />
+                <circle cx="240" cy="206" r="2.8" fill="#9ca3af" />
+                <circle cx="380" cy="187" r="3" fill="#9ca3af" />
+                <circle cx="510" cy="177" r="3.5" fill="#9ca3af" />
+                <text x="525" y="181" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#9ca3af">Sonic 1.8 (21.0%)</text>
 
-                <!-- 2. Sonic Thinking 2.0 (Charcoal) -->
-                <path d="M 110 220 C 180 198, 240 182, 380 162 C 440 155, 480 152, 510 150" fill="none" stroke="#4b5563" stroke-width="2" />
-                <circle cx="510" cy="150" r="4.5" fill="#4b5563" />
-                <text x="525" y="154" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#4b5563">Sonic 2.0 (28.5%)</text>
+                <!-- 2. Sonic Thinking 2.0 (Silent Graphite) -->
+                <path d="M 110 213 C 160 201, 200 189, 240 182 C 290 173, 340 164, 380 159 C 420 154, 470 148, 510 144" fill="none" stroke="#606060" stroke-width="2" />
+                <circle cx="110" cy="213" r="3" fill="#606060" />
+                <circle cx="240" cy="182" r="3" fill="#606060" />
+                <circle cx="380" cy="159" r="3.5" fill="#606060" />
+                <circle cx="510" cy="144" r="4" fill="#606060" />
+                <text x="525" y="148" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="#606060">Sonic 2.0 (28.5%)</text>
 
-                <!-- 3. Sonic Thinking 2.1 (Emerald Green) -->
-                <path d="M 110 195 C 180 168, 240 150, 380 130 C 440 122, 480 118, 510 116" fill="none" stroke="#059669" stroke-width="2.2" />
-                <circle cx="510" cy="116" r="4.5" fill="#059669" />
-                <text x="525" y="120" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#059669">Sonic 2.1 (34.6%)</text>
+                <!-- 3. Sonic Thinking 2.1 (Silent Olive Sage) -->
+                <path d="M 110 198 C 160 182, 200 166, 240 158 C 290 148, 340 138, 380 133 C 420 128, 470 121, 510 117" fill="none" stroke="#52735d" stroke-width="2.2" />
+                <circle cx="110" cy="198" r="3" fill="#52735d" />
+                <circle cx="240" cy="158" r="3.2" fill="#52735d" />
+                <circle cx="380" cy="133" r="3.5" fill="#52735d" />
+                <circle cx="510" cy="117" r="4.5" fill="#52735d" />
+                <text x="525" y="121" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#52735d">Sonic 2.1 (34.6%)</text>
 
-                <!-- 4. Sonic Code 1.2 (Coral Orange - #2) -->
-                <path d="M 110 180 C 180 142, 240 114, 380 88 C 440 76, 480 70, 510 68" fill="none" stroke="#ea580c" stroke-width="2.8" />
-                <circle cx="510" cy="68" r="5.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.5" />
-                <text x="525" y="72" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#ea580c">Sonic Code 1.2 (45.5%)</text>
+                <!-- 4. Sonic Code 1.2 (Silent Warm Terracotta - #2) -->
+                <path d="M 110 183 C 160 162, 200 140, 240 129 C 290 115, 340 98, 380 90 C 420 82, 470 74, 510 70" fill="none" stroke="#b85d36" stroke-width="2.8" />
+                <circle cx="110" cy="183" r="3.5" fill="#b85d36" stroke="#ffffff" stroke-width="1.2" />
+                <circle cx="240" cy="129" r="3.8" fill="#b85d36" stroke="#ffffff" stroke-width="1.2" />
+                <circle cx="380" cy="90" r="4.2" fill="#b85d36" stroke="#ffffff" stroke-width="1.2" />
+                <circle cx="510" cy="70" r="5" fill="#b85d36" stroke="#ffffff" stroke-width="1.5" />
+                <text x="525" y="74" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#b85d36">Sonic Code 1.2 (45.5%)</text>
 
-                <!-- 5. Sonic Thinking 2.2 (Sapphire Blue - #1) -->
-                <path d="M 110 125 C 180 102, 240 85, 380 62 C 440 54, 480 50, 510 48" fill="none" stroke="#5677ea" stroke-width="3.2" />
-                <circle cx="510" cy="48" r="6" fill="#5677ea" stroke="#ffffff" stroke-width="2" />
-                <text x="525" y="52" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#5677ea">Sonic 2.2 (49.3%) ★</text>
+                <!-- 5. Sonic Thinking 2.2 (Silent Slate Navy - #1) -->
+                <path d="M 110 149 C 160 133, 200 116, 240 107 C 290 96, 340 82, 380 76 C 420 70, 470 58, 510 53" fill="none" stroke="#36537a" stroke-width="3" />
+                <circle cx="110" cy="149" r="3.8" fill="#36537a" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="240" cy="107" r="4" fill="#36537a" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="380" cy="76" r="4.5" fill="#36537a" stroke="#ffffff" stroke-width="1.5" />
+                <circle cx="510" cy="53" r="5.8" fill="#36537a" stroke="#ffffff" stroke-width="2" />
+                <text x="525" y="57" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" fill="#36537a">Sonic 2.2 (49.3%) ★</text>
               </svg>
             </div>
 
             <p class="graph-caption">
-              FrontierCode 2.0 evaluates autonomous open-source repository merge accuracy across real-world software engineering tasks. Sonic Thinking 2.2 leads at <strong>49.3%</strong>, with Sonic Code 1.2 ranking second at <strong>45.5%</strong>.
+              FrontierCode 2.0 evaluates autonomous open-source repository merge accuracy across real-world software engineering tasks. Sonic Thinking 2.2 leads at <strong style="color: #36537a;">49.3%</strong>, with Sonic Code 1.2 ranking second at <strong style="color: #b85d36;">45.5%</strong>.
             </p>
           </div>
         </div>
@@ -273,24 +288,24 @@
           </div>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
-          <div class="research-card" style="border-top: 3px solid #5677ea; background: #fff;">
-            <div style="font-weight: 700; color: #5677ea; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">New Flagship • 1920 Elo</div>
+          <div class="research-card" style="border-top: 3px solid #36537a; background: #fff;">
+            <div style="font-weight: 700; color: #36537a; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">New Flagship • 1920 Elo</div>
             <h3>Sonic Thinking 2.2</h3>
             <p style="font-size: 0.9rem; line-height: 1.6;">
               SpeedAI's apex reasoning model. Features a 2-stage, 20-engine multi-model verification council, real-time live internet/financial feeds, persistent long-term memory, universal multi-format file generation (PDF, DOCX, XLSX, PPTX), and textbook-grade STEM precision.
             </p>
           </div>
 
-          <div class="research-card" style="border-top: 3px solid #e6e4dd; background: #fff;">
-            <div style="font-weight: 700; color: #5e5c5a; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">#2 Ranked • Specialized Code • 1820 Elo</div>
+          <div class="research-card" style="border-top: 3px solid #b85d36; background: #fff;">
+            <div style="font-weight: 700; color: #b85d36; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">#2 Ranked • Specialized Code • 1820 Elo</div>
             <h3>Sonic Code 1.2</h3>
             <p style="font-size: 0.9rem; line-height: 1.6;">
               Dedicated algorithmic software engineering and deep logic engine. Highly optimized for local execution via CLI and terminal workflows, delivering rapid code generation, formal debugging, and top-tier computational benchmarks.
             </p>
           </div>
 
-          <div class="research-card" style="border-top: 3px solid #d1d0ce; background: #fff;">
-            <div style="font-weight: 700; color: #5e5c5a; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">Predecessor • 1790 Elo</div>
+          <div class="research-card" style="border-top: 3px solid #52735d; background: #fff;">
+            <div style="font-weight: 700; color: #52735d; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">Predecessor • 1790 Elo</div>
             <h3>Sonic Thinking 2.1</h3>
             <p style="font-size: 0.9rem; line-height: 1.6;">
               Pioneered the 2-Stage, 15-Engine Quantum Neural Council architecture, adversarial bug auditing, 12-turn deep context memory, and native Arabic eloquence.
