@@ -285,7 +285,8 @@ a:hover {
   margin: 0 auto 2.5rem;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+  background: #000000;
 }
 
 .hero-section .hero-image-container {
