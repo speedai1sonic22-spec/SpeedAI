@@ -2,8 +2,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Intersection Observer for scroll animations
   const observerOptions = {
     root: null,
-    rootMargin: "0px",
-    threshold: 0.1,
+    rootMargin: "0px 0px -40px 0px",
+    threshold: 0.08,
   };
 
   const observer = new IntersectionObserver((entries, observer) => {
@@ -68,8 +68,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (targetElement) {
           e.preventDefault();
           closeNavDrawer();
+          const navOffset = 82; // Offset for fixed navbar + margin
+          const elementPosition = targetElement.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - navOffset;
+
           window.scrollTo({
-            top: targetElement.offsetTop - 70, // Offset for fixed navbar
+            top: offsetPosition,
             behavior: "smooth",
           });
         }

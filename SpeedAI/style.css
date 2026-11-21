@@ -27,6 +27,8 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -37,6 +39,44 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid Scroll Reveal Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px) translateZ(0);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0) translateZ(0);
+}
+
+.delay-1 {
+  transition-delay: 0.1s;
+}
+
+.delay-2 {
+  transition-delay: 0.2s;
+}
+
+.delay-3 {
+  transition-delay: 0.3s;
+}
+
+.delay-4 {
+  transition-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Typography styles */
@@ -132,15 +172,18 @@ a:hover {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
 }
 
 .nav-pill-btn:hover {
   background: #2a2723;
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
-  transform: translateY(-1px);
+  transform: translateY(-1.5px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .nav-square-btn {
@@ -154,14 +197,17 @@ a:hover {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  will-change: transform, box-shadow;
+  transform: translateZ(0);
 }
 
 .nav-square-btn:hover {
   background: #2a2723;
   border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px) translateZ(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .nav-square-btn.active {
@@ -183,15 +229,18 @@ a:hover {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-8px);
-  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transform: translateY(-8px) translateZ(0);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 998;
+  will-change: opacity, transform;
 }
 
 .nav-drawer.active {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) translateZ(0);
 }
 
 .nav-drawer-inner {
@@ -215,13 +264,16 @@ a:hover {
   display: inline-flex;
   align-items: center;
   text-align: left;
-  transition: all 0.18s ease;
+  transition: background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              color 0.2s ease;
+  will-change: transform;
 }
 
 .nav-drawer-link:hover {
   background: rgba(28, 26, 23, 0.06);
   color: var(--text-color);
-  transform: translateX(4px);
+  transform: translateX(5px);
 }
 
 /* Hero Section */
@@ -296,25 +348,27 @@ a:hover {
   font-size: 0.9375rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: var(--font-sans);
   border: none;
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
 }
 
 .btn-primary {
   background: linear-gradient(135deg, #1c1a17 0%, #3b3936 100%);
   color: var(--btn-primary-text);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 
 .btn-primary:hover {
   background: linear-gradient(135deg, #2d2b28 0%, #4d4b48 100%);
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 4px rgba(28, 26, 23, 0.05);
+  transform: translateY(-2px) scale(1.015) translateZ(0);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12), 0 0 0 3px rgba(28, 26, 23, 0.06);
 }
 
 .btn-primary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.98) translateZ(0);
 }
 
 .btn-secondary {
@@ -322,16 +376,18 @@ a:hover {
   color: var(--btn-secondary-text);
   border: 1.5px solid #1c1a17;
   backdrop-filter: blur(4px);
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
 }
 
 .btn-secondary:hover {
   background-color: rgba(28, 26, 23, 0.06);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px) translateZ(0);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
 }
 
 .btn-secondary:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.98) translateZ(0);
 }
 
 /* Hero Image Visualization */
@@ -374,12 +430,14 @@ a:hover {
   border: 1px solid var(--border-color);
   background: #ffffff;
   display: block;
-  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
+  transform: translateZ(0);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
 }
 
 .simple-image:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px) translateZ(0);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.1);
 }
 
 @keyframes simple-float {
@@ -440,11 +498,13 @@ a:hover {
 .stat-card {
   border-left: 2px solid var(--border-color);
   padding-left: var(--spacing-md);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
 .stat-card:hover {
   border-color: var(--text-color);
+  transform: translateX(4px);
 }
 
 .stat-number {
@@ -485,15 +545,19 @@ a:hover {
 .research-card {
   padding: var(--spacing-lg);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: #fff;
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
-    box-shadow 0.4s ease;
+  transform: translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease;
+  will-change: transform, box-shadow;
 }
 
 .research-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+  transform: translateY(-5px) translateZ(0);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+  border-color: rgba(28, 26, 23, 0.2);
 }
 
 .research-card h3 {
@@ -547,8 +611,9 @@ a:hover {
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
   text-align: center;
+  transform: translateZ(0);
 }
 
 .simple-benchmark-tab:hover {
@@ -1020,9 +1085,13 @@ circle.graph-point:hover {
   border-radius: 20px;
   background-color: #fff;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: translateZ(0);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
   position: relative;
   overflow: hidden;
+  will-change: transform, box-shadow;
 }
 
 .opening-card::after {
@@ -1033,12 +1102,12 @@ circle.graph-point:hover {
   width: 0;
   height: 4px;
   background: #5677ea;
-  transition: width 0.4s ease;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .opening-card:hover {
   border-color: var(--text-color);
-  transform: translateY(-8px);
+  transform: translateY(-6px) translateZ(0);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
 }
 
