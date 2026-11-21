@@ -318,7 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // --- Benchmark Chart Image Download ---
-  function downloadBenchmarkImage(viewId) {
+  function downloadBenchmarkImage(viewId, triggerBtn) {
     const viewEl = document.getElementById(viewId);
     if (!viewEl) return;
 
@@ -330,20 +330,67 @@ document.addEventListener("DOMContentLoaded", () => {
     const subtitleEl = card.querySelector(".graph-subtitle");
     const titleText = titleEl ? titleEl.textContent.trim() : "SpeedAI Benchmark";
     const subtitleText = subtitleEl ? subtitleEl.textContent.trim() : "";
+    const cleanFileName = titleText.replace(/[^a-zA-Z0-9_-]/g, "_") + "_SpeedAI";
 
+    // Provide visual feedback on trigger button
+    if (triggerBtn) {
+      const origHtml = triggerBtn.innerHTML;
+      triggerBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> <span>Downloaded!</span>`;
+      triggerBtn.style.borderColor = "#059669";
+      triggerBtn.style.color = "#059669";
+      setTimeout(() => {
+        triggerBtn.innerHTML = origHtml;
+        triggerBtn.style.borderColor = "";
+        triggerBtn.style.color = "";
+      }, 2000);
+    }
+
+    // 1. Prepare standalone SVG clone with explicit dimensions and embedded styles
+    const svgClone = svgEl.cloneNode(true);
+    svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svgClone.setAttribute("width", "680");
+    svgClone.setAttribute("height", "345");
+
+    const styleEl = document.createElementNS("http://www.w3.org/2000/svg", "style");
+    styleEl.textContent = `
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif; }
+      .graph-axis-title { font-size: 14px; font-weight: 700; fill: #5e5c5a; }
+      .graph-tick-label { font-size: 11px; fill: #8c8b88; }
+      .effort-label { font-size: 11px; font-weight: 700; fill: #1c1a17; }
+    `;
+    svgClone.insertBefore(styleEl, svgClone.firstChild);
+
+    const svgData = new XMLSerializer().serializeToString(svgClone);
+
+    function triggerDirectDownload(url, filename) {
+      const a = document.createElement("a");
+      a.download = filename;
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function fallbackSvgDownload() {
+      const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
+      const svgUrl = URL.createObjectURL(svgBlob);
+      triggerDirectDownload(svgUrl, cleanFileName + ".svg");
+      setTimeout(() => URL.revokeObjectURL(svgUrl), 500);
+    }
+
+    // 2. High-DPI Canvas Rendering
     const exportWidth = 1400;
     const exportHeight = 900;
-
     const canvas = document.createElement("canvas");
     canvas.width = exportWidth;
     canvas.height = exportHeight;
     const ctx = canvas.getContext("2d");
 
-    // 1. Fill clean background
+    // Fill clean background
     ctx.fillStyle = "#faf8f5";
     ctx.fillRect(0, 0, exportWidth, exportHeight);
 
-    // 2. Draw card background with border
+    // Draw card background with border
     ctx.fillStyle = "#ffffff";
     ctx.strokeStyle = "#e8e6e1";
     ctx.lineWidth = 2;
@@ -357,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.strokeRect(30, 30, exportWidth - 60, exportHeight - 60);
     }
 
-    // 3. Header title and subtitle
+    // Header title and subtitle
     ctx.fillStyle = "#1c1a17";
     ctx.font = "bold 32px 'Inter', system-ui, -apple-system, sans-serif";
     ctx.textAlign = "left";
@@ -367,7 +414,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.font = "16px 'Inter', system-ui, -apple-system, sans-serif";
     ctx.fillText(subtitleText, 70, 130);
 
-    // 4. Legend items
+    // Legend items
     const legends = [
       { name: "Sonic Thinking 2.2", color: "#3b66de" },
       { name: "Sonic Thinking 2.1", color: "#059669" },
@@ -390,40 +437,53 @@ document.addEventListener("DOMContentLoaded", () => {
       legendX += ctx.measureText(item.name).width + 36;
     });
 
-    // 5. SpeedAI Watermark / Branding footer
+    // SpeedAI Watermark / Branding footer
     ctx.fillStyle = "#8c8b88";
     ctx.font = "600 14px 'Inter', system-ui, -apple-system, sans-serif";
     ctx.fillText("SpeedAI • Sonic Thinking 2.2 • speedai1sonic22-spec.github.io", 70, exportHeight - 55);
 
-    // 6. Serialize SVG and draw onto canvas
-    const svgClone = svgEl.cloneNode(true);
-    svgClone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-    svgClone.setAttribute("width", "100%");
-    svgClone.setAttribute("height", "100%");
-
-    const svgData = new XMLSerializer().serializeToString(svgClone);
-    const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(svgBlob);
-
+    // Render SVG into Image via base64 data URI
+    const svgBase64 = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgData)));
     const img = new Image();
+
+    let finished = false;
+    const timeout = setTimeout(() => {
+      if (!finished) {
+        finished = true;
+        fallbackSvgDownload();
+      }
+    }, 1200);
+
     img.onload = function () {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+
       const graphX = 55;
       const graphY = 195;
       const graphW = exportWidth - 110;
       const graphH = exportHeight - 275;
 
       ctx.drawImage(img, graphX, graphY, graphW, graphH);
-      URL.revokeObjectURL(url);
 
-      const downloadLink = document.createElement("a");
-      const cleanFileName = titleText.replace(/[^a-zA-Z0-9_-]/g, "_") + "_SpeedAI.png";
-      downloadLink.download = cleanFileName;
-      downloadLink.href = canvas.toDataURL("image/png");
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      document.body.removeChild(downloadLink);
+      try {
+        const pngUrl = canvas.toDataURL("image/png");
+        triggerDirectDownload(pngUrl, cleanFileName + ".png");
+      } catch (err) {
+        // Fallback if canvas is tainted by browser origin security policy (e.g. file:// in Safari)
+        console.warn("Canvas export fallback to SVG due to origin restrictions:", err);
+        fallbackSvgDownload();
+      }
     };
-    img.src = url;
+
+    img.onerror = function () {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeout);
+      fallbackSvgDownload();
+    };
+
+    img.src = svgBase64;
   }
 
   document.querySelectorAll(".download-chart-btn").forEach((btn) => {
@@ -431,7 +491,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const targetId = this.getAttribute("data-target");
       if (targetId) {
-        downloadBenchmarkImage(targetId);
+        downloadBenchmarkImage(targetId, this);
       }
     });
   });
