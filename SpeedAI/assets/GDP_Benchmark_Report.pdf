@@ -1,0 +1,104 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3876 >>
+stream
+q
+0.2 0.4 0.87 RG 1.5 w 50 725 m 545 725 l S
+0.85 0.85 0.85 RG 0.8 w 50 584 m 545 584 l S
+0.85 0.85 0.85 RG 0.8 w 50 432 m 545 432 l S
+0.85 0.85 0.85 RG 0.8 w 50 90 m 545 90 l S
+Q
+BT
+/F1 22 Tf 50 770 Td (SpeedAI: GDPval-AA Benchmark Report) Tj
+-50 -770 Td
+/F2 11 Tf 50 750 Td (Official Technical Evaluation & Elo Ratings on Complex Economic Tasks & .pdf Documents) Tj
+-50 -750 Td
+/F2 9 Tf 50 735 Td (Published by SpeedAI Research Council | Author: Kareem Tarek | Date: November 2026) Tj
+-50 -735 Td
+/F1 13 Tf 50 700 Td (1. Benchmark Overview & Methodology) Tj
+-50 -700 Td
+/F2 9.5 Tf 50 684 Td (GDPval-AA is a rigorous evaluation benchmark assessing frontier AI models on real-world,) Tj
+-50 -684 Td
+/F2 9.5 Tf 50 670 Td (economically valuable knowledge work. Tasks span 44 occupations across 9 major economic sectors,) Tj
+-50 -670 Td
+/F2 9.5 Tf 50 656 Td (testing model reasoning across technical PDF documents, financial analyses, and structured workflows.) Tj
+-50 -656 Td
+/F2 9.5 Tf 50 642 Td (Performance is scored using double-blind expert grading and calibrated into normalized Elo ratings.) Tj
+-50 -642 Td
+/F1 13 Tf 50 610 Td (2. Comparative Leaderboard: GDPval-AA Elo Ratings) Tj
+-50 -610 Td
+/F1 10 Tf 50 592 Td (Model                      Effort Tier     Elo Rating    Cost/Task \(EGP\)   Status) Tj
+-50 -592 Td
+/F2 9.5 Tf 50 574 Td (Sonic Thinking 2.2         Ultra           1920 Elo      300 EGP           Apex Flagship \(#1\)) Tj
+-50 -574 Td
+/F2 9.5 Tf 50 558 Td (Sonic Thinking 2.2         Max             1900 Elo      201 EGP           High Efficiency) Tj
+-50 -558 Td
+/F2 9.5 Tf 50 542 Td (Sonic Thinking 2.2         High            1858 Elo      135 EGP           Balanced) Tj
+-50 -542 Td
+/F2 9.5 Tf 50 526 Td (Sonic Thinking 2.2         Medium          1791 Elo       87 EGP           Standard) Tj
+-50 -526 Td
+/F2 9.5 Tf 50 510 Td (Sonic Thinking 2.2         Low             1764 Elo       76 EGP           Fast Reasoning) Tj
+-50 -510 Td
+/F2 9.5 Tf 50 492 Td (Sonic Thinking 2.1         Ultra \(Peak\)    1880 Elo      280 EGP           Predecessor Flagship) Tj
+-50 -492 Td
+/F2 9.5 Tf 50 476 Td (Sonic Thinking 2.0         Max             1749 Elo      120 EGP           Milestone Baseline) Tj
+-50 -476 Td
+/F2 9.5 Tf 50 460 Td (Sonic Thinking 1.8         Max             1700 Elo      150 EGP           Legacy Foundation) Tj
+-50 -460 Td
+/F2 9.5 Tf 50 444 Td (Sonic Code 1.2             Ultra           1718 Elo      205 EGP           Coding Specialist) Tj
+-50 -444 Td
+/F1 13 Tf 50 412 Td (3. The 20-Engine Verification Council Architecture) Tj
+-50 -412 Td
+/F2 9.5 Tf 50 396 Td (Sonic Thinking 2.2 achieves benchmark leadership through an adversarial 2-stage architecture:) Tj
+-50 -396 Td
+/F2 9.5 Tf 50 380 Td (- Stage 1 \(Generation\): Parallel specialized reasoning engines draft independent candidate proofs.) Tj
+-50 -380 Td
+/F2 9.5 Tf 50 364 Td (- Stage 2 \(Audit\): Verification engines conduct rigorous cross-examination to eliminate hallucinations.) Tj
+-50 -364 Td
+/F2 9.5 Tf 50 348 Td (- Multi-Format Engine: Native document compiling across PDF, Word \(.docx\), Excel \(.xlsx\), and PowerPoint.) Tj
+-50 -348 Td
+/F2 9.5 Tf 50 332 Td (- 5-Step STEM Protocol: Problem Classification, Principles, Derivation, Sanity Check, and Final Proof.) Tj
+-50 -332 Td
+/F1 13 Tf 50 300 Td (4. Key Takeaways) Tj
+-50 -300 Td
+/F2 9.5 Tf 50 284 Td (- Sonic Thinking 2.2 is the first model to surpass 1900 Elo \(1920 Elo\) on GDPval-AA.) Tj
+-50 -284 Td
+/F2 9.5 Tf 50 268 Td (- Scaling compute effort from Low to Ultra yields a +156 Elo gain in complex document problem solving.) Tj
+-50 -268 Td
+/F2 9.5 Tf 50 252 Td (- Verification Council reduces factual hallucination rates to near zero across multi-page PDF analyses.) Tj
+-50 -252 Td
+/F2 8.5 Tf 50 70 Td (SpeedAI Research - All Rights Reserved. Evaluated under standard blind human preference criteria.) Tj
+-50 -70 Td
+ET
+
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004179 00000 n 
+0000004254 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4324
+%%EOF
