@@ -118,41 +118,13 @@
                 SpeedAI
             </a>
 
-            <!-- Controls matching reference screenshot -->
+            <!-- Navigation Controls: Simple Try Sonic link and Menu Toggle -->
             <div class="nav-controls">
-                <!-- 1. Try Sonic Dropdown Pill -->
-                <div class="nav-dropdown-wrap">
-                    <button class="nav-pill-btn" id="navTryBtn" aria-expanded="false" aria-haspopup="true">
-                        <span>Try Sonic</span>
-                        <svg class="chevron-svg" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="3 4.5 6 7.5 9 4.5"></polyline>
-                        </svg>
-                    </button>
-                    <div class="nav-dropdown-menu" id="navTryMenu">
-                        <a href="https://sonicaii.vercel.app" target="_blank" class="nav-dropdown-link">
-                            <span class="dropdown-link-title">Sonic AI Web App ✨</span>
-                            <span class="dropdown-link-sub">Real-time reasoning & image generation</span>
-                        </a>
-                        <a href="index.html#benchmark" class="nav-dropdown-link">
-                            <span class="dropdown-link-title">Model Benchmarks 📊</span>
-                            <span class="dropdown-link-sub">FrontierCode, Elo, Science 0.1</span>
-                        </a>
-                        <a href="downloads.html" class="nav-dropdown-link">
-                            <span class="dropdown-link-title">Download v2.2.0 💻</span>
-                            <span class="dropdown-link-sub">macOS, Windows & Linux native builds</span>
-                        </a>
-                    </div>
-                </div>
+                <a href="https://sonicaii.vercel.app" target="_blank" rel="noopener noreferrer" class="nav-pill-btn">
+                    Try Sonic
+                </a>
 
-                <!-- 2. Search Icon Button -->
-                <button class="nav-square-btn" id="navSearchBtn" aria-label="Search SpeedAI">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
-                    </svg>
-                </button>
-
-                <!-- 3. Hamburger Menu Icon Button -->
+                <!-- Hamburger Menu Icon Button -->
                 <button class="nav-square-btn" id="navMenuBtn" aria-label="Navigation Menu" aria-expanded="false">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="3" y1="5" x2="15" y2="5"></line>
@@ -162,7 +134,7 @@
                 </button>
             </div>
 
-            <!-- Navigation Drawer / Menu (Toggled by Menu Button) -->
+            <!-- Navigation Drawer / Menu (Organized under each other like mobile view) -->
             <div class="nav-drawer" id="navDrawer">
                 <div class="nav-drawer-inner">
                     <a href="index.html#sonic" class="nav-drawer-link">Sonic Thinking 2.2</a>
@@ -175,62 +147,6 @@
             </div>
         </div>
     </nav>
-
-    <!-- Quick Search Modal Overlay -->
-    <div class="search-modal-overlay" id="searchModal">
-        <div class="search-modal-card">
-            <div class="search-modal-header">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="7"></circle>
-                    <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
-                </svg>
-                <input type="text" id="searchInput" placeholder="Search SpeedAI models, benchmarks, architecture..." autocomplete="off" />
-                <button class="search-close-btn" id="searchCloseBtn" aria-label="Close search">✕</button>
-            </div>
-            <div class="search-modal-results" id="searchResults">
-                <a href="index.html#sonic" class="search-result-item">
-                    <span class="result-badge">Model</span>
-                    <span class="result-title">Sonic Thinking 2.2</span>
-                    <span class="result-desc">Apex flagship reasoning model (1920 Elo)</span>
-                </a>
-                <a href="index.html#benchmark" class="search-result-item">
-                    <span class="result-badge">Benchmark</span>
-                    <span class="result-title">FrontierCode 2.0</span>
-                    <span class="result-desc">Autonomous code generation & merge accuracy</span>
-                </a>
-                <a href="index.html#view-elo" class="search-result-item">
-                    <span class="result-badge">Benchmark</span>
-                    <span class="result-title">GDPval-AA Elo Ratings</span>
-                    <span class="result-desc">Knowledge work & complex reasoning tournament</span>
-                </a>
-                <a href="index.html#view-terminal" class="search-result-item">
-                    <span class="result-badge">Benchmark</span>
-                    <span class="result-title">TerminalBench Science 0.1</span>
-                    <span class="result-desc">Multi-step command-line scientific discovery</span>
-                </a>
-                <a href="index.html#research" class="search-result-item">
-                    <span class="result-badge">Architecture</span>
-                    <span class="result-title">2-Stage, 20-Engine Verification Council</span>
-                    <span class="result-desc">Quantum neural consensus with real-time web feeds</span>
-                </a>
-                <a href="index.html#stem" class="search-result-item">
-                    <span class="result-badge">Protocol</span>
-                    <span class="result-title">5-Step Verification STEM Format</span>
-                    <span class="result-desc">Problem formalization & proof audit workflow</span>
-                </a>
-                <a href="downloads.html" class="search-result-item">
-                    <span class="result-badge">Download</span>
-                    <span class="result-title">SpeedAI Desktop v2.2.0</span>
-                    <span class="result-desc">Native app for macOS, Windows, and Linux</span>
-                </a>
-                <a href="index.html#careers" class="search-result-item">
-                    <span class="result-badge">Careers</span>
-                    <span class="result-title">Join SpeedAI</span>
-                    <span class="result-desc">Research Council & Engineering opportunities</span>
-                </a>
-            </div>
-        </div>
-    </div>
 
     <main>
         <section class="simple-download-container">

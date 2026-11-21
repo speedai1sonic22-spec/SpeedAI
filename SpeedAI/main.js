@@ -18,142 +18,45 @@ document.addEventListener("DOMContentLoaded", () => {
   const fadeElements = document.querySelectorAll(".fade-in-up");
   fadeElements.forEach((el) => observer.observe(el));
 
-  // --- Top Navigation Controls (Try Sonic, Search, Menu Drawer) ---
-  const navTryBtn = document.getElementById("navTryBtn");
-  const navTryMenu = document.getElementById("navTryMenu");
+  // --- Upper Bar Navigation Menu Drawer ---
   const navMenuBtn = document.getElementById("navMenuBtn");
   const navDrawer = document.getElementById("navDrawer");
-  const navSearchBtn = document.getElementById("navSearchBtn");
-  const searchModal = document.getElementById("searchModal");
-  const searchInput = document.getElementById("searchInput");
-  const searchCloseBtn = document.getElementById("searchCloseBtn");
-  const searchResults = document.getElementById("searchResults");
 
-  // Fallback for legacy navToggle/navLinks if present
-  const navToggle = document.getElementById("navToggle");
-  const navLinks = document.getElementById("navLinks");
-
-  function closeAllNavPopups() {
-    if (navTryBtn) navTryBtn.classList.remove("active");
-    if (navTryMenu) navTryMenu.classList.remove("active");
-    if (navMenuBtn) navMenuBtn.classList.remove("active");
-    if (navDrawer) navDrawer.classList.remove("active");
-    if (navToggle && navLinks) {
-      navToggle.classList.remove("open");
-      navLinks.classList.remove("active");
-      navToggle.setAttribute("aria-expanded", "false");
+  function closeNavDrawer() {
+    if (navMenuBtn) {
+      navMenuBtn.classList.remove("active");
+      navMenuBtn.setAttribute("aria-expanded", "false");
+    }
+    if (navDrawer) {
+      navDrawer.classList.remove("active");
     }
   }
 
-  function closeSearch() {
-    if (searchModal) {
-      searchModal.classList.remove("active");
-      if (searchInput) searchInput.value = "";
-      if (searchResults) {
-        searchResults.querySelectorAll(".search-result-item").forEach((item) => {
-          item.style.display = "flex";
-        });
-      }
-    }
-  }
-
-  // 1. Try Sonic Dropdown
-  if (navTryBtn && navTryMenu) {
-    navTryBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isActive = navTryMenu.classList.toggle("active");
-      navTryBtn.classList.toggle("active", isActive);
-      navTryBtn.setAttribute("aria-expanded", isActive ? "true" : "false");
-      if (navDrawer) navDrawer.classList.remove("active");
-      if (navMenuBtn) navMenuBtn.classList.remove("active");
-    });
-  }
-
-  // 2. Menu Drawer Button
   if (navMenuBtn && navDrawer) {
     navMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isActive = navDrawer.classList.toggle("active");
       navMenuBtn.classList.toggle("active", isActive);
       navMenuBtn.setAttribute("aria-expanded", isActive ? "true" : "false");
-      if (navTryMenu) navTryMenu.classList.remove("active");
-      if (navTryBtn) navTryBtn.classList.remove("active");
     });
-  }
 
-  // 3. Search Modal
-  if (navSearchBtn && searchModal) {
-    navSearchBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      closeAllNavPopups();
-      searchModal.classList.add("active");
-      if (searchInput) {
-        setTimeout(() => searchInput.focus(), 50);
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!navMenuBtn.contains(e.target) && !navDrawer.contains(e.target)) {
+        closeNavDrawer();
+      }
+    });
+
+    // Close on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeNavDrawer();
       }
     });
   }
 
-  if (searchCloseBtn) {
-    searchCloseBtn.addEventListener("click", () => {
-      closeSearch();
-    });
-  }
-
-  if (searchModal) {
-    searchModal.addEventListener("click", (e) => {
-      if (e.target === searchModal) {
-        closeSearch();
-      }
-    });
-  }
-
-  // Live filter for search modal
-  if (searchInput && searchResults) {
-    searchInput.addEventListener("input", (e) => {
-      const q = e.target.value.toLowerCase().trim();
-      const items = searchResults.querySelectorAll(".search-result-item");
-      items.forEach((item) => {
-        const text = item.textContent.toLowerCase();
-        item.style.display = text.includes(q) ? "flex" : "none";
-      });
-    });
-  }
-
-  // Legacy nav toggle fallback
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = navToggle.classList.toggle("open");
-      navLinks.classList.toggle("active");
-      navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-  }
-
-  // Close when clicking outside
-  document.addEventListener("click", (e) => {
-    if (navTryBtn && !navTryBtn.contains(e.target) && navTryMenu && !navTryMenu.contains(e.target)) {
-      if (navTryBtn) navTryBtn.classList.remove("active");
-      if (navTryMenu) navTryMenu.classList.remove("active");
-    }
-    if (navMenuBtn && !navMenuBtn.contains(e.target) && navDrawer && !navDrawer.contains(e.target)) {
-      if (navMenuBtn) navMenuBtn.classList.remove("active");
-      if (navDrawer) navDrawer.classList.remove("active");
-    }
-    if (navToggle && navLinks && !navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-      closeAllNavPopups();
-    }
-  });
-
-  // Close on Escape key
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeAllNavPopups();
-      closeSearch();
-    }
-  });
-
-  // Smooth scrolling for anchor links
-  document.querySelectorAll('.nav-link, .nav-drawer-link, .search-result-item, a[href^="#"]').forEach((anchor) => {
+  // Smooth scrolling for anchor links & auto-close drawer
+  document.querySelectorAll('.nav-drawer-link, .nav-link, a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
 
@@ -164,16 +67,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (targetElement) {
           e.preventDefault();
-          closeAllNavPopups();
-          closeSearch();
+          closeNavDrawer();
           window.scrollTo({
             top: targetElement.offsetTop - 70, // Offset for fixed navbar
             behavior: "smooth",
           });
         }
       } else {
-        closeAllNavPopups();
-        closeSearch();
+        closeNavDrawer();
       }
     });
   });
