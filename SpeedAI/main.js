@@ -221,28 +221,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Run check on load
   checkSubmissionState();
 
-  // --- Simple Benchmark Switcher ---
-  const benchmarkTabs = document.querySelectorAll(".simple-benchmark-tab");
-  const benchmarkViews = document.querySelectorAll(".benchmark-view");
-
-  benchmarkTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      if (typeof hideTooltip === "function") hideTooltip();
-      const target = tab.getAttribute("data-target");
-
-      benchmarkTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-
-      benchmarkViews.forEach((view) => {
-        if (view.id === target) {
-          view.style.display = "block";
-        } else {
-          view.style.display = "none";
-        }
-      });
-    });
-  });
-
   // --- Benchmark Point Interactive Tooltips ---
   const tooltip = document.createElement("div");
   tooltip.className = "benchmark-tooltip";

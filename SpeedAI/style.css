@@ -469,13 +469,15 @@ a:hover {
   box-shadow: 0 4px 12px rgba(59, 102, 222, 0.2);
 }
 
-.benchmark-view {
-  animation: viewFade 0.3s ease;
+.benchmark-views-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+  width: 100%;
 }
 
-@keyframes viewFade {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+.benchmark-view {
+  width: 100%;
 }
 
 /* Benchmark Graph Card (Simple Vector Graph) */

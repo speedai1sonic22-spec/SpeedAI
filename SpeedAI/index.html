@@ -106,19 +106,15 @@
     <section id="benchmark" class="benchmark-section">
       <div class="benchmark-container fade-in-up">
         <h2 class="section-title text-center">Model Benchmarks</h2>
-        <p class="section-paragraph text-center" style="max-width: 720px; margin: 0 auto 1.75rem;">
+        <p class="section-paragraph text-center" style="max-width: 720px; margin: 0 auto 2.5rem;">
           Evaluating SpeedAI's evolution across autonomous agentic coding (FrontierCode 2.0), complex reasoning (GDPval-AA Elo), and command-line scientific discovery (TerminalBench Science 0.1):
         </p>
 
-        <!-- Clean 3-Pill Switcher -->
-        <div class="simple-benchmark-tabs">
-          <button class="simple-benchmark-tab active" data-target="view-frontier">FrontierCode 2.0</button>
-          <button class="simple-benchmark-tab" data-target="view-elo">GDPval-AA Elo</button>
-          <button class="simple-benchmark-tab" data-target="view-terminal">TerminalBench Science 0.1</button>
-        </div>
+        <!-- Vertical Stack of All 3 Benchmarks -->
+        <div class="benchmark-views-stack">
 
-        <!-- VIEW 1: FrontierCode 2.0 Graph (Active by default) -->
-        <div id="view-frontier" class="benchmark-view">
+          <!-- VIEW 1: FrontierCode 2.0 Graph -->
+          <div id="view-frontier" class="benchmark-view">
           <div class="benchmark-graph-card">
             <div class="graph-header">
               <div>
@@ -249,7 +245,7 @@
         </div>
 
         <!-- VIEW 2: GDPval-AA Elo Scores -->
-        <div id="view-elo" class="benchmark-view" style="display: none;">
+        <div id="view-elo" class="benchmark-view">
           <div class="benchmark-graph-card">
             <div class="graph-header">
               <div>
@@ -380,7 +376,7 @@
         </div>
 
         <!-- VIEW 3: TerminalBench Science 0.1 -->
-        <div id="view-terminal" class="benchmark-view" style="display: none;">
+        <div id="view-terminal" class="benchmark-view">
           <div class="benchmark-graph-card">
             <div class="graph-header">
               <div>
@@ -509,7 +505,9 @@
             </p>
           </div>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+      </div> <!-- End .benchmark-views-stack -->
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 3.5rem;">
           <div class="research-card" style="border-top: 3px solid #3b66de; background: #fff;">
             <div style="font-weight: 700; color: #3b66de; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">New Flagship • 1920 Elo</div>
             <h3>Sonic Thinking 2.2</h3>
