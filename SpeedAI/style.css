@@ -180,17 +180,17 @@ a:hover {
   text-align: center;
 }
 
-/* Hero Ambient Background Video */
-.hero-has-video-bg {
+/* Hero Live Interactive Background */
+.hero-has-live-bg {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
   background: #faf8f5;
   border: 1px solid var(--border-color);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.03);
 }
 
-.hero-bg-video-wrap {
+.hero-live-bg-wrap {
   position: absolute;
   top: 0;
   left: 0;
@@ -202,29 +202,62 @@ a:hover {
   border-radius: 28px;
 }
 
-.hero-bg-video {
+/* Drifting ambient aurora glow orbs */
+.hero-ambient-orb {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.85;
-  filter: contrast(1.08) saturate(1.15);
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.42;
+  pointer-events: none;
+  animation: orb-drift 14s ease-in-out infinite alternate;
 }
 
-.hero-bg-overlay {
+.hero-ambient-orb-1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(59, 102, 222, 0.45) 0%, rgba(59, 102, 222, 0) 70%);
+  top: -80px;
+  right: -60px;
+}
+
+.hero-ambient-orb-2 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(14, 165, 233, 0) 70%);
+  bottom: -80px;
+  left: -60px;
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+
+.hero-ambient-orb-3 {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.3) 0%, rgba(5, 150, 105, 0) 70%);
+  top: 35%;
+  left: 35%;
+  animation-duration: 12s;
+}
+
+@keyframes orb-drift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(30px, -25px) scale(1.08);
+  }
+  100% {
+    transform: translate(-25px, 20px) scale(0.95);
+  }
+}
+
+.hero-live-canvas {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-    circle at 50% 45%,
-    rgba(250, 248, 245, 0.42) 0%,
-    rgba(250, 248, 245, 0.62) 55%,
-    rgba(250, 248, 245, 0.88) 100%
-  );
+  z-index: 1;
   pointer-events: none;
 }
 

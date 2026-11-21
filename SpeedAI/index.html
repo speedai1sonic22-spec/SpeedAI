@@ -41,15 +41,13 @@
   </nav>
 
   <main>
-    <section class="hero-section hero-has-video-bg">
-      <!-- Ambient Background Video Layer -->
-      <div class="hero-bg-video-wrap">
-        <video class="hero-bg-video" autoplay loop muted playsinline preload="auto">
-          <source src="assets/RPReplay_Final1794831351.mp4" type="video/mp4">
-          <source src="assets/RPReplay_Final1794831351.m4v" type="video/mp4">
-          <source src="assets/RPReplay_Final1794831351.mov" type="video/quicktime">
-        </video>
-        <div class="hero-bg-overlay"></div>
+    <section class="hero-section hero-has-live-bg">
+      <!-- Live Interactive Background Layer -->
+      <div class="hero-live-bg-wrap">
+        <div class="hero-ambient-orb hero-ambient-orb-1"></div>
+        <div class="hero-ambient-orb hero-ambient-orb-2"></div>
+        <div class="hero-ambient-orb hero-ambient-orb-3"></div>
+        <canvas id="heroLiveCanvas" class="hero-live-canvas"></canvas>
       </div>
 
       <div class="hero-content fade-in-up">
