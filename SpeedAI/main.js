@@ -227,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   benchmarkTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
+      if (typeof hideTooltip === "function") hideTooltip();
       const target = tab.getAttribute("data-target");
 
       benchmarkTabs.forEach((t) => t.classList.remove("active"));
@@ -241,6 +242,84 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   });
+
+  // --- Benchmark Point Interactive Tooltips ---
+  const tooltip = document.createElement("div");
+  tooltip.className = "benchmark-tooltip";
+  tooltip.innerHTML = `
+    <div class="tooltip-header"><span class="tooltip-model"></span> · <span class="tooltip-effort"></span></div>
+    <div class="tooltip-body"><span class="tooltip-score"></span> · <span class="tooltip-cost"></span></div>
+  `;
+  document.body.appendChild(tooltip);
+
+  const modelSpan = tooltip.querySelector(".tooltip-model");
+  const effortSpan = tooltip.querySelector(".tooltip-effort");
+  const scoreSpan = tooltip.querySelector(".tooltip-score");
+  const costSpan = tooltip.querySelector(".tooltip-cost");
+
+  let activePoint = null;
+
+  function updateTooltipPos(pointEl) {
+    if (!pointEl) return;
+    const rect = pointEl.getBoundingClientRect();
+    const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
+    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+    const left = rect.left + rect.width / 2 + scrollX;
+    const top = rect.top + scrollY - 8;
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  }
+
+  function showTooltip(el) {
+    activePoint = el;
+    const model = el.getAttribute("data-model");
+    const effort = el.getAttribute("data-effort");
+    const score = el.getAttribute("data-score");
+    const cost = el.getAttribute("data-cost");
+
+    if (!model || !score) return;
+
+    modelSpan.textContent = model;
+    effortSpan.textContent = effort;
+    scoreSpan.textContent = score;
+    costSpan.textContent = cost;
+
+    updateTooltipPos(el);
+    tooltip.classList.add("visible");
+  }
+
+  function hideTooltip() {
+    activePoint = null;
+    tooltip.classList.remove("visible");
+  }
+
+  document.querySelectorAll(".graph-point").forEach((point) => {
+    point.addEventListener("mouseenter", () => showTooltip(point));
+    point.addEventListener("mousemove", () => {
+      if (activePoint === point) updateTooltipPos(point);
+    });
+    point.addEventListener("mouseleave", () => hideTooltip());
+    point.addEventListener("touchstart", (e) => {
+      e.stopPropagation();
+      showTooltip(point);
+    }, { passive: true });
+  });
+
+  window.addEventListener("scroll", () => {
+    if (activePoint) updateTooltipPos(activePoint);
+  }, { passive: true });
+
+  window.addEventListener("resize", () => {
+    if (activePoint) updateTooltipPos(activePoint);
+  }, { passive: true });
+
+  document.addEventListener("touchstart", (e) => {
+    if (!e.target.closest(".graph-point")) {
+      hideTooltip();
+    }
+  }, { passive: true });
 
   // Global selector function
   window.selectRole = (role) => {
