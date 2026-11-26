@@ -1,0 +1,11 @@
+*.mov
+*.mp4
+*.exe
+.DS_Store
+assets/*.mov
+assets/*.mp4
+assets/IMG_*.JPG
+assets/yoga-pose.jpg
+assets/hero-artwork.jpg
+assets/creation-hands.jpg
+

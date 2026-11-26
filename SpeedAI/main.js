@@ -1,26 +1,117 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    root: null,
-    rootMargin: "0px 0px -40px 0px",
-    threshold: 0.08,
-  };
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+  // --- 1. Staggered Scroll-Reveal Observer (Sections + Individual Cards) ---
+  const revealSelector = [
+    ".fade-in-up",
+    ".benchmark-graph-card",
+    ".research-card",
+    ".stat-card",
+    ".benefit-item",
+    ".apply-form-wrapper",
+  ].join(", ");
+
+  const revealObserver = new IntersectionObserver(
+    (entries, obs) => {
+      const entering = entries.filter((e) => e.isIntersecting);
+      entering.forEach((entry, idx) => {
+        const el = entry.target;
+        if (!prefersReducedMotion && !el.matches(".fade-in-up") && entering.length > 1) {
+          const staggerMs = Math.min(idx * 55, 240);
+          el.style.transitionDelay = `${staggerMs}ms`;
+          const clearDelay = () => {
+            el.style.transitionDelay = "";
+            el.removeEventListener("transitionend", clearDelay);
+          };
+          el.addEventListener("transitionend", clearDelay);
+        }
+        el.classList.add("visible");
+        obs.unobserve(el);
+      });
+    },
+    {
+      root: null,
+      rootMargin: "0px 0px -36px 0px",
+      threshold: 0.06,
+    }
+  );
+
+  function registerRevealElements(root = document) {
+    root.querySelectorAll(revealSelector).forEach((el) => {
+      if (!el.classList.contains("fade-in-up") && !el.classList.contains("reveal-item")) {
+        el.classList.add("reveal-item");
+      }
+      revealObserver.observe(el);
+    });
+  }
+
+  // Remove outer-slab fade-in-up on huge multi-card containers so individual cards stagger smoothly instead
+  document
+    .querySelectorAll(".benchmark-container.fade-in-up, .research-container.fade-in-up")
+    .forEach((container) => container.classList.remove("fade-in-up"));
+
+  registerRevealElements();
+
+  // --- 2. Smooth SVG Benchmark Line-Drawing Observer ---
+  const graphCards = document.querySelectorAll(".benchmark-graph-card");
+  graphCards.forEach((card) => {
+    const paths = card.querySelectorAll("svg path");
+    paths.forEach((p, i) => {
+      if (p.hasAttribute("stroke-dasharray")) {
+        p.classList.add("anim-dashed");
+      } else {
+        p.setAttribute("pathLength", "1");
+        p.classList.add("anim-curve");
+        if (!prefersReducedMotion) {
+          p.style.transitionDelay = `${i * 75}ms`;
+        }
       }
     });
-  }, observerOptions);
 
-  const fadeElements = document.querySelectorAll(".fade-in-up");
-  fadeElements.forEach((el) => observer.observe(el));
+    const points = card.querySelectorAll("svg .graph-point");
+    points.forEach((pt, idx) => {
+      if (!prefersReducedMotion) {
+        const delayMs = 220 + Math.min(idx * 18, 420);
+        pt.style.transitionDelay = `${delayMs}ms`;
+        const clearPtDelay = () => {
+          pt.style.transitionDelay = "";
+          pt.removeEventListener("transitionend", clearPtDelay);
+        };
+        pt.addEventListener("transitionend", clearPtDelay);
+      }
+    });
+  });
 
-  // --- Upper Bar Navigation Menu Drawer ---
+  if (graphCards.length > 0) {
+    const curveObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("curves-drawn");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60px 0px", threshold: 0.15 }
+    );
+    graphCards.forEach((card) => curveObserver.observe(card));
+  }
+
+  // --- 3. Navbar Scroll Elevation & Morphing Drawer Menu ---
+  const navbar = document.querySelector(".navbar");
   const navMenuBtn = document.getElementById("navMenuBtn");
   const navDrawer = document.getElementById("navDrawer");
+
+  let navScrollTicking = false;
+  function syncNavbarScroll() {
+    if (navbar) {
+      navbar.classList.toggle("scrolled", window.scrollY > 12);
+    }
+    navScrollTicking = false;
+  }
+  syncNavbarScroll();
 
   function closeNavDrawer() {
     if (navMenuBtn) {
@@ -33,65 +124,118 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (navMenuBtn && navDrawer) {
+    // Match 3rd hamburger line width so X morph is symmetrical when active
+    const thirdLine = navMenuBtn.querySelector("svg line:nth-child(3)");
+    const syncHamburgerLines = (open) => {
+      if (thirdLine) {
+        thirdLine.setAttribute("x2", open ? "15" : "10");
+      }
+    };
+
     navMenuBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const isActive = navDrawer.classList.toggle("active");
       navMenuBtn.classList.toggle("active", isActive);
       navMenuBtn.setAttribute("aria-expanded", isActive ? "true" : "false");
+      syncHamburgerLines(isActive);
     });
 
-    // Close when clicking outside
     document.addEventListener("click", (e) => {
       if (!navMenuBtn.contains(e.target) && !navDrawer.contains(e.target)) {
         closeNavDrawer();
+        syncHamburgerLines(false);
       }
     });
 
-    // Close on Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeNavDrawer();
+        syncHamburgerLines(false);
       }
     });
   }
 
-  // Smooth scrolling for anchor links & auto-close drawer
+  // --- 4. Interruptible rAF Ease-Out-Quart Smooth Anchor Scrolling ---
+  let activeScrollRaf = null;
+
+  function cancelSmoothScroll() {
+    if (activeScrollRaf !== null) {
+      cancelAnimationFrame(activeScrollRaf);
+      activeScrollRaf = null;
+    }
+  }
+
+  window.addEventListener("wheel", cancelSmoothScroll, { passive: true });
+  window.addEventListener("touchstart", cancelSmoothScroll, { passive: true });
+
+  function smoothScrollToY(targetY, duration = 640) {
+    cancelSmoothScroll();
+    if (prefersReducedMotion) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+    const startY = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const clampedY = Math.max(0, Math.min(targetY, maxScroll));
+    const delta = clampedY - startY;
+    if (Math.abs(delta) < 2) return;
+
+    const startTime = performance.now();
+    const easeInOutQuart = (t) =>
+      t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      window.scrollTo(0, startY + delta * easeInOutQuart(progress));
+      if (progress < 1) {
+        activeScrollRaf = requestAnimationFrame(step);
+      } else {
+        activeScrollRaf = null;
+      }
+    }
+    activeScrollRaf = requestAnimationFrame(step);
+  }
+
   document.querySelectorAll('.nav-drawer-link, .nav-link, a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       const href = this.getAttribute("href");
+      const thirdLine = navMenuBtn ? navMenuBtn.querySelector("svg line:nth-child(3)") : null;
+      if (thirdLine) thirdLine.setAttribute("x2", "10");
 
-      // Only handle internal section links starting with #
+      if (href === "#") {
+        e.preventDefault();
+        closeNavDrawer();
+        smoothScrollToY(0);
+        return;
+      }
+
       if (href && href.startsWith("#") && href.length > 1) {
-        const targetId = href.substring(1);
-        const targetElement = document.getElementById(targetId);
-
+        const targetElement = document.getElementById(href.substring(1));
         if (targetElement) {
           e.preventDefault();
           closeNavDrawer();
-          const navOffset = 82; // Offset for fixed navbar + margin
-          const elementPosition = targetElement.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth",
-          });
+          const navOffset = 78;
+          const offsetPosition =
+            targetElement.getBoundingClientRect().top + window.scrollY - navOffset;
+          smoothScrollToY(offsetPosition);
         }
       } else {
         closeNavDrawer();
       }
     });
   });
-  // --- Dynamic Job Loading from JSON ---
+
+  // --- 5. Dynamic Job Loading from JSON ---
   const openingsGrid = document.querySelector(".openings-grid");
   const roleSelect = document.getElementById("role");
 
   async function loadJobs() {
+    if (!openingsGrid && !roleSelect) return;
     try {
       const response = await fetch("jobs.json");
       const jobs = await response.json();
 
-      // Clear existing hardcoded jobs
       if (openingsGrid) openingsGrid.innerHTML = "";
       if (roleSelect) {
         roleSelect.innerHTML =
@@ -99,25 +243,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       jobs.forEach((job) => {
-        // Add to Grid
         if (openingsGrid) {
           const card = document.createElement("div");
-          card.className = "opening-card";
+          card.className = "opening-card reveal-item";
           card.onclick = () => selectRole(job.role);
           card.innerHTML = `
-                        <div class="opening-badge">${job.category}</div>
-                        <div class="opening-content">
-                            <h3>${job.role}</h3>
-                            <p>${job.description}</p>
-                        </div>
-                        <div class="opening-footer">
-                            <span class="btn-text">View Role & Apply →</span>
-                        </div>
-                    `;
+            <div class="opening-badge">${job.category}</div>
+            <div class="opening-content">
+              <h3>${job.role}</h3>
+              <p>${job.description}</p>
+            </div>
+            <div class="opening-footer">
+              <span class="btn-text">View Role & Apply →</span>
+            </div>
+          `;
           openingsGrid.appendChild(card);
+          revealObserver.observe(card);
         }
 
-        // Add to Select Dropdown
         if (roleSelect) {
           const option = document.createElement("option");
           option.value = job.role;
@@ -126,7 +269,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      // Add "Other" option
       if (roleSelect) {
         const otherOpt = document.createElement("option");
         otherOpt.value = "Other";
@@ -140,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   loadJobs();
 
-  // --- Careers Form Logic ---
+  // --- 6. Careers Form Logic ---
   const careersForm = document.getElementById("careers-form");
   const formSuccess = document.getElementById("form-success");
 
@@ -148,9 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
     careersForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      // 1. IMMEDIATE UI FEEDBACK
       const submitBtn = careersForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn.textContent;
       submitBtn.textContent = "Sending...";
       submitBtn.disabled = true;
 
@@ -165,33 +305,19 @@ document.addEventListener("DOMContentLoaded", () => {
         date: new Date().toLocaleString(),
       };
 
-      // 2. Persist success state in session immediately
       sessionStorage.setItem("speedai_submitted", "true");
-
-      // 3. SHOW MESSAGE INSTANTLY (to fix "lag")
       careersForm.classList.add("hidden");
       formSuccess.classList.remove("hidden");
-      formSuccess.scrollIntoView({ behavior: "auto", block: "center" });
+      formSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
 
-      // 4. SAVE TO LOCALSTORAGE
       const applications = JSON.parse(
         localStorage.getItem("speedai_apps") || "[]"
       );
       applications.push(application);
       localStorage.setItem("speedai_apps", JSON.stringify(applications));
 
-      // 5. HYBRID SAVING (Set mode to "cloud" to test email/formspree right now)
-      const mode = "cloud";
       const FORMSPREE_ID = "mqedrkeb";
-      const isLocalHost =
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1";
-
-      // If mode is "cloud" OR if we are NOT on localhost, use Formspree
-      const endpoint =
-        mode === "local" && isLocalHost
-          ? "http://localhost:8000/apply"
-          : `https://formspree.io/f/${FORMSPREE_ID}`;
+      const endpoint = `https://formspree.io/f/${FORMSPREE_ID}`;
 
       fetch(endpoint, {
         method: "POST",
@@ -200,19 +326,12 @@ document.addEventListener("DOMContentLoaded", () => {
           Accept: "application/json",
         },
         body: JSON.stringify(application),
-      })
-        .then((response) => {
-          if (response.ok) {
-            console.log("Successfully saved to:", endpoint);
-          }
-        })
-        .catch((err) => {
-          console.error("Save failed:", err);
-        });
+      }).catch((err) => {
+        console.error("Save failed:", err);
+      });
     });
   }
 
-  // This ensures the success state persists across auto-refreshes
   function checkSubmissionState() {
     if (careersForm && formSuccess) {
       if (sessionStorage.getItem("speedai_submitted") === "true") {
@@ -226,10 +345,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Run check on load
   checkSubmissionState();
 
-  // --- Benchmark Point Interactive Tooltips ---
+  // --- 7. GPU-Composited Gliding Benchmark Tooltips ---
   const tooltip = document.createElement("div");
   tooltip.className = "benchmark-tooltip";
   tooltip.innerHTML = `
@@ -244,21 +362,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const costSpan = tooltip.querySelector(".tooltip-cost");
 
   let activePoint = null;
+  let tooltipVisible = false;
 
-  function updateTooltipPos(pointEl) {
+  function positionTooltip(pointEl, instant = false) {
     if (!pointEl) return;
-    const rect = pointEl.getBoundingClientRect();
-    const scrollX = window.pageXOffset || document.documentElement.scrollLeft;
-    const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+    const anchorEl = pointEl.tagName.toLowerCase() === "g"
+      ? pointEl.querySelector("circle") || pointEl
+      : pointEl.querySelector(".elo-bar-fill") || pointEl;
+    const rect = anchorEl.getBoundingClientRect();
+    const x = Math.round(rect.left + rect.width / 2);
+    const y = Math.round(rect.top - 8);
 
-    const left = rect.left + rect.width / 2 + scrollX;
-    const top = rect.top + scrollY - 8;
-
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${top}px`;
+    if (instant) {
+      tooltip.style.transition = "opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s";
+      tooltip.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%) scale(1)`;
+      requestAnimationFrame(() => {
+        tooltip.style.transition = "";
+      });
+    } else {
+      tooltip.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -100%) scale(1)`;
+    }
   }
 
   function showTooltip(el) {
+    const wasHidden = !tooltipVisible;
     activePoint = el;
     const model = el.getAttribute("data-model");
     const effort = el.getAttribute("data-effort");
@@ -272,51 +399,69 @@ document.addEventListener("DOMContentLoaded", () => {
     scoreSpan.textContent = score;
     costSpan.textContent = cost;
 
-    updateTooltipPos(el);
+    positionTooltip(el, wasHidden);
     tooltip.classList.add("visible");
+    tooltipVisible = true;
   }
 
   function hideTooltip() {
     activePoint = null;
+    tooltipVisible = false;
     tooltip.classList.remove("visible");
   }
 
   document.querySelectorAll(".graph-point").forEach((point) => {
     point.addEventListener("mouseenter", () => showTooltip(point));
-    point.addEventListener("mousemove", () => {
-      if (activePoint === point) updateTooltipPos(point);
-    });
     point.addEventListener("mouseleave", () => hideTooltip());
-    point.addEventListener("touchstart", (e) => {
-      e.stopPropagation();
-      showTooltip(point);
-    }, { passive: true });
+    point.addEventListener(
+      "touchstart",
+      (e) => {
+        e.stopPropagation();
+        showTooltip(point);
+      },
+      { passive: true }
+    );
   });
 
-  window.addEventListener("scroll", () => {
-    if (activePoint) updateTooltipPos(activePoint);
-  }, { passive: true });
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!navScrollTicking) {
+        requestAnimationFrame(syncNavbarScroll);
+        navScrollTicking = true;
+      }
+      if (activePoint) hideTooltip();
+    },
+    { passive: true }
+  );
 
-  window.addEventListener("resize", () => {
-    if (activePoint) updateTooltipPos(activePoint);
-  }, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (activePoint) positionTooltip(activePoint, true);
+    },
+    { passive: true }
+  );
 
-  document.addEventListener("touchstart", (e) => {
-    if (!e.target.closest(".graph-point")) {
-      hideTooltip();
-    }
-  }, { passive: true });
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.target.closest(".graph-point")) {
+        hideTooltip();
+      }
+    },
+    { passive: true }
+  );
 
-  // Global selector function
+  // Global role selector
   window.selectRole = (role) => {
     if (roleSelect) {
       roleSelect.value = role;
       const formContainer = document.getElementById("apply-form-container");
       if (formContainer) {
-        window.scrollTo({
-          top: formContainer.offsetTop - 120,
-          behavior: "smooth",
-        });
+        const targetY =
+          formContainer.getBoundingClientRect().top + window.scrollY - 95;
+        smoothScrollToY(targetY);
       }
     }
   };
