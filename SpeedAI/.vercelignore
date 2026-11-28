@@ -1,6 +1,7 @@
 *.mov
 *.mp4
 *.exe
+*.pkg
 .DS_Store
 assets/*.mov
 assets/*.mp4

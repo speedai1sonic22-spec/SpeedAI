@@ -1298,29 +1298,6 @@ circle.graph-point:hover,
     font-size: 16px;
     min-height: 48px;
   }
-
-  /* Downloads Page Mobile Adjustments */
-  .simple-download-container {
-    padding: calc(58px + 1.5rem) var(--spacing-md) var(--spacing-xl) !important;
-  }
-
-  .download-box {
-    padding: 2rem 1.25rem !important;
-    border-radius: 20px !important;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03) !important;
-  }
-
-  .mac-easy-guide {
-    padding: 1.5rem 1.15rem !important;
-    border-radius: 18px !important;
-    margin-top: 1.5rem !important;
-  }
-
-  .mac-easy-guide div[style*="min-width: 300px"] {
-    min-width: 0 !important;
-    width: 100% !important;
-    padding: 1.25rem 1rem !important;
-  }
 }
 
 @media (max-width: 480px) {
