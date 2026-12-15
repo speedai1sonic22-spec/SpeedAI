@@ -46,7 +46,7 @@ body {
   opacity: 0;
   transform: translate3d(0, 20px, 0);
   transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fade-in-up.visible,
@@ -86,7 +86,7 @@ body {
 .benchmark-graph-card svg .graph-point {
   opacity: 0;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .benchmark-graph-card.curves-drawn svg .graph-point {
@@ -155,8 +155,8 @@ a:hover {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1000;
 }
 
@@ -235,14 +235,14 @@ a:hover {
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-square-btn svg line {
   transform-origin: 9px 9px;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.2s ease;
+    opacity 0.2s ease;
 }
 
 .nav-square-btn.active svg line:nth-child(1) {
@@ -281,8 +281,8 @@ a:hover {
   pointer-events: none;
   transform: translate3d(0, -8px, 0);
   transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.32s;
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.32s;
   z-index: 998;
 }
 
@@ -315,8 +315,8 @@ a:hover {
   opacity: 0;
   transform: translate3d(-6px, 0, 0);
   transition: background-color 0.22s ease,
-              opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-drawer.active .nav-drawer-link {
@@ -324,12 +324,29 @@ a:hover {
   transform: translate3d(0, 0, 0);
 }
 
-.nav-drawer.active .nav-drawer-link:nth-child(1) { transition-delay: 0.02s; }
-.nav-drawer.active .nav-drawer-link:nth-child(2) { transition-delay: 0.045s; }
-.nav-drawer.active .nav-drawer-link:nth-child(3) { transition-delay: 0.07s; }
-.nav-drawer.active .nav-drawer-link:nth-child(4) { transition-delay: 0.095s; }
-.nav-drawer.active .nav-drawer-link:nth-child(5) { transition-delay: 0.12s; }
-.nav-drawer.active .nav-drawer-link:nth-child(6) { transition-delay: 0.145s; }
+.nav-drawer.active .nav-drawer-link:nth-child(1) {
+  transition-delay: 0.02s;
+}
+
+.nav-drawer.active .nav-drawer-link:nth-child(2) {
+  transition-delay: 0.045s;
+}
+
+.nav-drawer.active .nav-drawer-link:nth-child(3) {
+  transition-delay: 0.07s;
+}
+
+.nav-drawer.active .nav-drawer-link:nth-child(4) {
+  transition-delay: 0.095s;
+}
+
+.nav-drawer.active .nav-drawer-link:nth-child(5) {
+  transition-delay: 0.12s;
+}
+
+.nav-drawer.active .nav-drawer-link:nth-child(6) {
+  transition-delay: 0.145s;
+}
 
 .nav-drawer-link:hover {
   background: rgba(24, 24, 27, 0.045);
@@ -390,8 +407,8 @@ a:hover {
   font-weight: 500;
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.25s ease,
-              background-color 0.2s ease;
+    box-shadow 0.25s ease,
+    background-color 0.2s ease;
   font-family: var(--font-sans);
   border: none;
 }
@@ -433,13 +450,13 @@ a:hover {
 /* Hero Image */
 .hero-image-container {
   width: 100%;
-  max-width: 840px;
+  max-width: 680px;
   margin: 0 auto 2.25rem;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #0a0a0a;
+  background: #e2e6e9;
 }
 
 .hero-image {
@@ -570,8 +587,8 @@ a:hover {
   border-radius: 14px;
   background-color: #ffffff;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease,
-              border-color 0.25s ease;
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
 }
 
 .research-card:hover {
@@ -720,8 +737,8 @@ circle.graph-point:hover,
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   transform: translate3d(0, 0, 0) translate(-50%, -100%) scale(0.96);
   transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-              visibility 0.18s;
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.18s;
   z-index: 9999;
   white-space: nowrap;
 }
@@ -859,11 +876,29 @@ circle.graph-point:hover,
   transform: scaleX(1);
 }
 
-.elo-bar-row:nth-child(1) .elo-bar-fill { transition-delay: 0.05s; }
-.elo-bar-row:nth-child(2) .elo-bar-fill { transition-delay: 0.13s; }
-.elo-bar-row:nth-child(3) .elo-bar-fill { transition-delay: 0.21s; }
-.elo-bar-row:nth-child(4) .elo-bar-fill { transition-delay: 0.29s; }
-.elo-bar-row:nth-child(5) .elo-bar-fill { transition-delay: 0.37s; }
+.elo-bar-row:nth-child(1) .elo-bar-fill {
+  transition-delay: 0.05s;
+}
+
+.elo-bar-row:nth-child(2) .elo-bar-fill {
+  transition-delay: 0.12s;
+}
+
+.elo-bar-row:nth-child(3) .elo-bar-fill {
+  transition-delay: 0.19s;
+}
+
+.elo-bar-row:nth-child(4) .elo-bar-fill {
+  transition-delay: 0.26s;
+}
+
+.elo-bar-row:nth-child(5) .elo-bar-fill {
+  transition-delay: 0.33s;
+}
+
+.elo-bar-row:nth-child(6) .elo-bar-fill {
+  transition-delay: 0.4s;
+}
 
 .elo-bar-score {
   font-size: 0.95rem;
@@ -897,6 +932,184 @@ circle.graph-point:hover,
     transform: scaleX(1) !important;
     transition: none !important;
   }
+}
+
+/* Cobalt 3 Technical Research Monograph, Comparison Table & Cyber Spotlight */
+.research-badge-top {
+  display: table;
+  margin: 0 auto 0.9rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.07);
+  border: 1px solid rgba(30, 64, 175, 0.16);
+}
+
+.research-paper-box {
+  max-width: 920px;
+  margin: 0 auto 3rem;
+  padding: 2.15rem 2.35rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #1e40af;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.025);
+}
+
+.research-paper-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.research-paper-meta strong {
+  color: var(--text-color);
+}
+
+.research-paper-box h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.research-paper-box p {
+  font-size: 0.95rem;
+  line-height: 1.72;
+  margin-bottom: 0.9rem;
+}
+
+.research-table-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2rem 2.15rem;
+  margin-bottom: 3rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.research-table-header {
+  margin-bottom: 1.35rem;
+}
+
+.research-table-header h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+}
+
+.research-table-header p {
+  font-size: 0.9rem;
+}
+
+.research-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.research-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 620px;
+}
+
+.research-comparison-table th,
+.research-comparison-table td {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.research-comparison-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: #faf9f6;
+}
+
+.research-comparison-table th.is-cobalt-col {
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.06);
+}
+
+.research-comparison-table td.is-cobalt-col {
+  background: rgba(30, 64, 175, 0.03);
+  color: #18181b;
+}
+
+.research-comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cyber-spotlight-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f7f9ff 100%);
+  border: 1px solid rgba(30, 64, 175, 0.18);
+  border-radius: 20px;
+  padding: 2.35rem 2.25rem;
+  box-shadow: 0 8px 28px rgba(30, 64, 175, 0.04);
+}
+
+.cyber-spotlight-header {
+  max-width: 780px;
+  margin-bottom: 1.75rem;
+}
+
+.cyber-pill-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.09);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.cyber-spotlight-header h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.6rem;
+}
+
+.cyber-spotlight-header p {
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.cyber-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.cyber-pillar-item {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.35rem 1.4rem;
+}
+
+.cyber-pillar-item h4 {
+  font-size: 1.02rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-color);
+}
+
+.cyber-pillar-item p {
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 /* Footer */
@@ -1031,8 +1244,8 @@ circle.graph-point:hover,
   background-color: #ffffff;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease,
-              border-color 0.25s ease;
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
   position: relative;
   overflow: hidden;
 }
@@ -1279,6 +1492,12 @@ circle.graph-point:hover,
 
   .research-card {
     padding: 1.25rem;
+  }
+
+  .research-paper-box,
+  .research-table-card,
+  .cyber-spotlight-card {
+    padding: 1.4rem 1.15rem;
   }
 
   .benefits-grid {
