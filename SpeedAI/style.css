@@ -271,6 +271,11 @@ a:hover {
   left: 0;
   right: 0;
   width: 100%;
+  max-height: calc(100vh - 66px);
+  max-height: calc(100dvh - 66px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   background: rgba(252, 252, 251, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1421,10 +1426,12 @@ circle.graph-point:hover,
 
   .nav-drawer {
     top: 58px;
+    max-height: calc(100vh - 58px);
+    max-height: calc(100dvh - 58px);
   }
 
   .nav-drawer-inner {
-    padding: 0.85rem var(--spacing-md) 1.1rem;
+    padding: 0.85rem var(--spacing-md) 1.5rem;
   }
 
   .nav-drawer-link {
