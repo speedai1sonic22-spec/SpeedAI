@@ -347,6 +347,15 @@ a:hover {
 .nav-drawer.active .nav-drawer-link:nth-child(6) {
   transition-delay: 0.145s;
 }
+.nav-drawer.active .nav-drawer-link:nth-child(7) {
+  transition-delay: 0.17s;
+}
+.nav-drawer.active .nav-drawer-link:nth-child(8) {
+  transition-delay: 0.195s;
+}
+.nav-drawer.active .nav-drawer-link:nth-child(9) {
+  transition-delay: 0.22s;
+}
 
 .nav-drawer-link:hover {
   background: rgba(24, 24, 27, 0.045);

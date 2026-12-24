@@ -1,0 +1,167 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 11779 >>
+stream
+BT /F1 21.00 Tf 0.070 0.070 0.090 rg 1 0 0 1 48.0 782.0 Tm (SpeedAI: Cobalt 3 Official Benchmark Report) Tj ET
+BT /F2 10.30 Tf 0.180 0.180 0.200 rg 1 0 0 1 48.0 762.0 Tm (Official Technical Evaluation Across FrontierCode 2.0, GDPval-AA Elo & TerminalBench Science 0.1) Tj ET
+BT /F2 8.60 Tf 0.360 0.360 0.380 rg 1 0 0 1 48.0 746.0 Tm (Published by SpeedAI Research Council | Author: Kareem Tarek | Monograph: SpeedAI-TR-2026-C3 | Date: December 2026) Tj ET
+q 0.118 0.251 0.686 RG 1.60 w 48.0 735.0 m 547.0 735.0 l S Q
+BT /F1 12.50 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 712.0 Tm (1. Benchmark Overview & Methodology) Tj ET
+BT /F2 9.10 Tf 0.160 0.160 0.180 rg 1 0 0 1 48.0 696.0 Tm (This report evaluates Cobalt 3, SpeedAI's 80-engine flagship intelligence system, across three standardized benchmarks:) Tj ET
+BT /F2 9.10 Tf 0.160 0.160 0.180 rg 1 0 0 1 48.0 683.0 Tm (FrontierCode 2.0 \(autonomous multi-file repository merge rate, 30%-80% scale\), GDPval-AA \(double-blind human-preference) Tj ET
+BT /F2 9.10 Tf 0.160 0.160 0.180 rg 1 0 0 1 48.0 670.0 Tm (grading across 44 knowledge-work occupations, financial analyses, and technical PDFs\), and TerminalBench Science 0.1) Tj ET
+BT /F2 9.10 Tf 0.160 0.160 0.180 rg 1 0 0 1 48.0 657.0 Tm (\(sandboxed CLI computational science execution\), calibrated against task cost in Egyptian Pounds \(5-112 EGP\).) Tj ET
+BT /F1 12.50 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 631.0 Tm (2. Multi-Benchmark Leaderboard: Cobalt 3 & Sonic Thinking Lineage) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 613.0 Tm (Model) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 148.0 613.0 Tm (Effort Tier) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 246.0 613.0 Tm (FrontierCode 2.0) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 332.0 613.0 Tm (GDPval-AA Elo) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 414.0 613.0 Tm (TerminalBench) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 490.0 613.0 Tm (Cost / Task) Tj ET
+q 0.780 0.800 0.840 RG 0.90 w 48.0 607.0 m 547.0 607.0 l S Q
+q 0.933 0.957 1.000 rg 46.0 589.5 503.0 14.5 re f Q
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 48.0 593.0 Tm (Cobalt 3) Tj ET
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 148.0 593.0 Tm (Ultra \(#1 Peak\)) Tj ET
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 246.0 593.0 Tm (78.8%) Tj ET
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 332.0 593.0 Tm (1994 Elo) Tj ET
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 414.0 593.0 Tm (77.8%) Tj ET
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 490.0 593.0 Tm (100 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 578.8 Tm (Cobalt 3) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 578.8 Tm (Max) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 578.8 Tm (76.2%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 578.8 Tm (1980 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 578.8 Tm (75.0%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 578.8 Tm (56 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 564.6 Tm (Cobalt 3) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 564.6 Tm (High) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 564.6 Tm (71.6%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 564.6 Tm (1954 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 564.6 Tm (70.4%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 564.6 Tm (28 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 550.4 Tm (Cobalt 3) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 550.4 Tm (Medium) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 550.4 Tm (64.8%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 550.4 Tm (1908 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 550.4 Tm (63.6%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 550.4 Tm (13 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 536.2 Tm (Cobalt 3) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 536.2 Tm (Low) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 536.2 Tm (59.2%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 536.2 Tm (1868 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 536.2 Tm (58.0%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 536.2 Tm (9 EGP) Tj ET
+q 0.880 0.890 0.910 RG 0.60 w 48.0 530.7 m 547.0 530.7 l S Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 519.7 Tm (Sonic Thinking 2.3) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 519.7 Tm (Ultra \(Predecessor\)) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 519.7 Tm (73.8%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 519.7 Tm (1968 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 519.7 Tm (72.6%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 519.7 Tm (106 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 505.5 Tm (Sonic Thinking 2.2) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 505.5 Tm (Ultra \(Milestone\)) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 505.5 Tm (64.8%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 505.5 Tm (1920 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 505.5 Tm (63.8%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 505.5 Tm (112 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 491.3 Tm (Sonic Thinking 2.1) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 491.3 Tm (Ultra \(Milestone\)) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 491.3 Tm (61.5%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 491.3 Tm (1880 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 491.3 Tm (60.4%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 491.3 Tm (102 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 477.1 Tm (Sonic Thinking 2.0) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 477.1 Tm (Max \(Baseline\)) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 477.1 Tm (51.2%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 477.1 Tm (1749 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 477.1 Tm (49.6%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 477.1 Tm (24 EGP) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 462.9 Tm (Sonic Thinking 1.8) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 148.0 462.9 Tm (Max \(Foundation\)) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 246.0 462.9 Tm (46.4%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 332.0 462.9 Tm (1700 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 414.0 462.9 Tm (44.8%) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 490.0 462.9 Tm (32 EGP) Tj ET
+q 0.780 0.800 0.840 RG 0.90 w 48.0 456.2 m 547.0 456.2 l S Q
+BT /F1 12.50 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 426.0 Tm (3. Egyptian AI LLM Comparison: GDPval-AA Bilingual & Engineering Elo) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 409.0 Tm (Rank & Model) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 172.0 409.0 Tm (Organization / Ecosystem) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 334.0 409.0 Tm (Normalized Elo Scale \(1500 - 2000\)) Tj ET
+BT /F1 9.20 Tf 0.090 0.090 0.110 rg 1 0 0 1 500.0 409.0 Tm (Elo Rating) Tj ET
+q 0.780 0.800 0.840 RG 0.90 w 48.0 403.0 m 547.0 403.0 l S Q
+q 0.933 0.957 1.000 rg 46.0 385.5 503.0 14.5 re f Q
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 48.0 389.0 Tm (#1  Cobalt 3) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 389.0 Tm (SpeedAI Egypt \(Flagship\)) Tj ET
+q 0.920 0.930 0.950 rg 334.0 388.5 152.0 7.2 re f Q
+q 0.118 0.251 0.686 rg 334.0 388.5 150.2 7.2 re f Q
+BT /F1 8.95 Tf 0.118 0.251 0.686 rg 1 0 0 1 500.0 389.0 Tm (1994 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 374.0 Tm (#2  Sonic Thinking 2.3) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 374.0 Tm (SpeedAI Egypt) Tj ET
+q 0.920 0.930 0.950 rg 334.0 373.5 152.0 7.2 re f Q
+q 0.055 0.647 0.914 rg 334.0 373.5 142.3 7.2 re f Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 500.0 374.0 Tm (1968 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 359.0 Tm (#3  Sonic Thinking 2.2) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 359.0 Tm (SpeedAI Egypt) Tj ET
+q 0.920 0.930 0.950 rg 334.0 358.5 152.0 7.2 re f Q
+q 0.486 0.227 0.929 rg 334.0 358.5 127.7 7.2 re f Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 500.0 359.0 Tm (1920 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 344.0 Tm (#4  Karnak-70B) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 344.0 Tm (MCIT / AIC Egypt \(Sovereign\)) Tj ET
+q 0.920 0.930 0.950 rg 334.0 343.5 152.0 7.2 re f Q
+q 0.851 0.467 0.024 rg 334.0 343.5 120.1 7.2 re f Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 500.0 344.0 Tm (1895 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 329.0 Tm (#5  Nile-Chat-12B) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 329.0 Tm (Egyptian Arabic Open LLM) Tj ET
+q 0.920 0.930 0.950 rg 334.0 328.5 152.0 7.2 re f Q
+q 0.020 0.588 0.412 rg 334.0 328.5 103.4 7.2 re f Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 500.0 329.0 Tm (1840 Elo) Tj ET
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 48.0 314.0 Tm (#6  Horus 1.0) Tj ET
+BT /F2 8.85 Tf 0.240 0.240 0.270 rg 1 0 0 1 172.0 314.0 Tm (TokenAI Egypt) Tj ET
+q 0.920 0.930 0.950 rg 334.0 313.5 152.0 7.2 re f Q
+q 0.392 0.455 0.545 rg 334.0 313.5 86.6 7.2 re f Q
+BT /F2 8.95 Tf 0.140 0.140 0.160 rg 1 0 0 1 500.0 314.0 Tm (1785 Elo) Tj ET
+q 0.780 0.800 0.840 RG 0.90 w 48.0 307.5 m 547.0 307.5 l S Q
+BT /F1 12.50 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 281.0 Tm (4. The 3-Stage, 80-Engine Cobalt Neural Council) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 265.0 Tm (- Stage 1 \(80-Engine Dual-Cluster Swarm\): Unites 50 foundational reasoning & bilingual Arabic/English cores with Engines) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 252.2 Tm (  51-80 \(30-Engine Cobalt Apex Coding Forge\) under a 360ms priority-sorted quorum collector.) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 239.4 Tm (- Stage 2 \(9-Critic Code & Telemetry Judge\): Cross-examines Stage-1 blueprints against live npm, PyPI, GitHub, and market) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 226.6 Tm (  feeds while enforcing 6-step reverse-substituted STEM equation proofs.) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 213.8 Tm (- Stage 3 \(Autonomous Browser & Cobalt 3 Cyber\): Self-directed web/URL reading, zero-fabrication epistemic gating, 64K) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 201.0 Tm (  seamless code/document continuation \(PDF, DOCX, XLSX, PPTX\), and dedicated Cobalt 3 Cyber defensive auditing.) Tj ET
+BT /F1 12.50 Tf 0.090 0.090 0.110 rg 1 0 0 1 48.0 174.0 Tm (5. Key Empirical Takeaways) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 158.0 Tm (- Cobalt 3 ranks #1 across all benchmarks \(1994 Elo, 78.8% FrontierCode 2.0, 77.8% TerminalBench Science 0.1\).) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 144.0 Tm (- Ultra-tier compute efficiency improves: Cobalt 3 reaches 78.8% at 100 EGP/task vs. 64.8% at 112 EGP on Sonic 2.2.) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 130.0 Tm (- Even at Low effort \(9 EGP/task\), Cobalt 3 achieves 59.2% on FrontierCode 2.0 and 1868 Elo, beating legacy Max tiers.) Tj ET
+BT /F2 8.95 Tf 0.150 0.150 0.170 rg 1 0 0 1 48.0 116.0 Tm (- Leads Egyptian AI LLMs on bilingual Modern Standard & Egyptian Arabic software engineering and STEM derivations.) Tj ET
+q 0.850 0.850 0.850 RG 0.80 w 48.0 82.0 m 547.0 82.0 l S Q
+BT /F2 8.20 Tf 0.380 0.380 0.400 rg 1 0 0 1 48.0 65.0 Tm (SpeedAI Research - All Rights Reserved. Evaluated under standardized blind human-preference & sandboxed CLI execution criteria.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000012082 00000 n 
+0000012157 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+12227
+%%EOF

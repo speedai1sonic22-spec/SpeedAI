@@ -1,14 +1,9 @@
 *.mov
-*.mp4
 *.exe
 *.pkg
 .DS_Store
 assets/*.mov
-assets/*.mp4
-assets/IMG_*.JPG
-assets/yoga-pose.jpg
+assets/RPReplay_Final1794831351.mp4
 assets/hero-artwork.jpg
-assets/creation-hands.jpg
-assets/sonic-2.3-hero.jpg
 test.html
 
